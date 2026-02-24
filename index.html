@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐍 Python Basics with RK</title>
+    <title>Python Basics with RK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-purple: #9B59B6;
-            --primary-pink: #E91E63;
-            --primary-orange: #FF9800;
-            --primary-teal: #00BCD4;
-            --primary-green: #4CAF50;
-            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            --sidebar-gradient: linear-gradient(180deg, #a8edea 0%, #fed6e3 100%);
-            --card-gradient: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
-            --text-dark: #2c3e50;
-            --text-light: #5d6d7e;
-            --code-bg: #282c34;
-            --white: #ffffff;
+            --primary-blue: #4A90D9;
+            --primary-green: #27AE60;
+            --primary-orange: #E67E22;
+            --primary-purple: #8E44AD;
+            --light-blue: #EBF5FB;
+            --light-green: #E8F8F5;
+            --light-orange: #FEF9E7;
+            --light-purple: #F5EEF8;
+            --text-dark: #2C3E50;
+            --text-light: #5D6D7E;
+            --code-bg: #282C34;
+            --white: #FFFFFF;
+            --border-color: #E5E8E8;
         }
 
         * {
@@ -27,20 +29,16 @@
         }
 
         body {
-            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--gradient-bg);
-            min-height: 100vh;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            background-color: #F4F7F6;
             color: var(--text-dark);
             line-height: 1.7;
         }
 
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
-
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 3px solid var(--primary-pink);
-            padding: 12px 30px;
+            background-color: var(--white);
+            border-bottom: 3px solid var(--primary-blue);
+            padding: 15px 25px;
             position: fixed;
             top: 0;
             left: 0;
@@ -49,61 +47,63 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(155, 89, 182, 0.2);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         }
 
         .logo {
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--primary-blue);
         }
 
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            margin-left: 20px;
-            font-weight: 600;
-            transition: all 0.3s;
-            padding: 8px 16px;
-            border-radius: 20px;
+        .logo span {
+            color: var(--primary-green);
         }
 
-        .nav-links a:hover {
-            background: var(--gradient-bg);
-            color: white;
+        .nav-links {
+            display: none;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+            padding: 5px 10px;
         }
 
         .container {
-            display: flex;
+            display: block;
             margin-top: 70px;
+            padding: 15px;
             min-height: calc(100vh - 70px);
-            padding: 20px;
-            gap: 20px;
         }
 
         .sidebar {
-            width: 260px;
-            background: var(--sidebar-gradient);
-            border-radius: 20px;
-            padding: 20px 0;
+            display: none;
             position: fixed;
-            top: 90px;
-            left: 20px;
-            bottom: 80px;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--white);
+            z-index: 999;
             overflow-y: auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .sidebar.active {
+            display: block;
         }
 
         .sidebar-title {
-            text-align: center;
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 800;
-            color: var(--primary-purple);
-            padding: 10px 20px 20px;
-            border-bottom: 2px dashed rgba(155, 89, 182, 0.3);
+            color: var(--primary-blue);
+            padding: 10px 15px 15px;
+            border-bottom: 2px solid var(--light-blue);
             margin-bottom: 10px;
         }
 
@@ -112,54 +112,33 @@
         }
 
         .sidebar li {
-            padding: 14px 25px;
+            padding: 14px 18px;
             cursor: pointer;
-            transition: all 0.3s;
-            border-left: 4px solid transparent;
-            font-size: 0.95rem;
+            transition: all 0.2s;
+            font-size: 1rem;
             font-weight: 600;
-            margin: 5px 10px;
-            border-radius: 12px;
-        }
-
-        .sidebar li:hover {
-            background: rgba(255, 255, 255, 0.7);
-            border-left-color: var(--primary-pink);
-            transform: translateX(5px);
-        }
-
-        .sidebar li.active {
-            background: white;
-            border-left-color: var(--primary-purple);
-            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.2);
-        }
-
-        .sidebar a {
-            text-decoration: none;
+            margin-bottom: 8px;
+            border-radius: 10px;
             color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            background-color: var(--light-blue);
         }
 
-        .emoji-icon {
-            font-size: 1.2rem;
+        .sidebar li:active {
+            background-color: var(--primary-blue);
+            color: white;
         }
 
         .main-content {
-            flex: 1;
-            margin-left: 290px;
-            padding: 30px;
-            max-width: 900px;
-            background: var(--card-gradient);
-            border-radius: 25px;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
-            margin-bottom: 60px;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 20px;
         }
 
         .section {
             display: none;
-            animation: fadeIn 0.5s ease;
+            animation: fadeIn 0.3s ease;
         }
 
         .section.active {
@@ -167,247 +146,180 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes rainbow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
         h1 {
-            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #667eea);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: rainbow 3s ease infinite;
-            margin-bottom: 20px;
-            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
             font-weight: 800;
         }
 
         h2 {
-            color: var(--primary-purple);
-            margin: 30px 0 15px 0;
-            font-size: 1.4rem;
-            border-bottom: 2px dashed #a8edea;
-            padding-bottom: 8px;
+            color: var(--text-dark);
+            margin: 25px 0 12px 0;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--light-blue);
+            padding-bottom: 6px;
         }
 
         h3 {
-            color: var(--primary-pink);
-            margin: 20px 0 12px 0;
-            font-size: 1.15rem;
+            color: var(--primary-purple);
+            margin: 18px 0 10px 0;
+            font-size: 1.05rem;
         }
 
         p {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: var(--text-light);
+            font-size: 0.95rem;
         }
 
         ul, ol {
-            margin: 10px 0 15px 25px;
+            margin: 10px 0 12px 20px;
             color: var(--text-light);
         }
 
         li {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
         }
 
         .btn {
             display: inline-block;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background-color: var(--primary-blue);
             color: white;
-            padding: 15px 40px;
+            padding: 12px 28px;
             text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
+            border-radius: 25px;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             border: none;
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 12px rgba(74, 144, 217, 0.3);
         }
 
         .btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+            background-color: #3A7BC8;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
         }
 
         .code-block {
             background-color: var(--code-bg);
-            border-radius: 15px;
-            padding: 20px;
-            margin: 15px 0;
-            font-family: 'Fira Code', 'Consolas', monospace;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 12px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
             overflow-x: auto;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
         }
 
         .code-block code {
-            color: #abb2bf;
-            font-size: 0.9rem;
+            color: #ABB2BF;
+            font-size: 0.85rem;
             display: block;
             white-space: pre;
-            line-height: 1.8;
+            line-height: 1.7;
         }
 
         .output-label {
             color: var(--text-light);
-            font-size: 0.9rem;
-            margin-top: 15px;
+            font-size: 0.85rem;
+            margin-top: 12px;
             font-weight: 600;
         }
 
         .output {
-            background-color: #1e1e1e;
-            border: 2px solid #4CAF50;
-            border-radius: 12px;
-            padding: 15px 20px;
-            margin: 10px 0 20px 0;
-            font-family: 'Fira Code', monospace;
-            color: #98c379;
+            background-color: #1E1E1E;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 8px 0 16px 0;
+            font-family: 'Consolas', monospace;
+            color: #98C379;
             white-space: pre-wrap;
+            font-size: 0.85rem;
         }
 
         .type-card {
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 12px 0;
-            border-left: 5px solid var(--primary-purple);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: var(--light-blue);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-left: 4px solid var(--primary-blue);
         }
 
         .type-card strong {
-            color: var(--primary-purple);
+            color: var(--primary-blue);
         }
 
         .hero {
             text-align: center;
-            padding: 40px 20px;
+            padding: 20px 15px;
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 25px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 650px;
-            margin: 0 auto 25px;
+            font-size: 1.8rem;
         }
 
         .footer {
-            background: rgba(255, 255, 255, 0.9);
+            background-color: var(--white);
             text-align: center;
-            padding: 18px;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            font-size: 0.95rem;
-            color: var(--primary-purple);
+            padding: 15px;
+            font-size: 0.85rem;
+            color: var(--primary-blue);
             font-weight: 600;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            border-top: 1px solid var(--border-color);
         }
 
         .info-box {
-            background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 15px 0;
-            border-left: 5px solid var(--primary-orange);
-            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
+            background-color: var(--light-orange);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-left: 4px solid var(--primary-orange);
         }
 
         .info-box strong {
-            color: #e65100;
+            color: #D35400;
         }
 
         .tip-box {
-            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 15px 0;
-            border-left: 5px solid var(--primary-green);
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+            background-color: var(--light-green);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-left: 4px solid var(--primary-green);
         }
 
         .tip-box strong {
-            color: #2e7d32;
+            color: #1E8449;
         }
 
         .warning-box {
-            background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 15px 0;
-            border-left: 5px solid #c62828;
-            box-shadow: 0 4px 15px rgba(198, 40, 40, 0.2);
+            background-color: #FDEDEC;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-left: 4px solid #E74C3C;
         }
 
         .warning-box strong {
-            color: #c62828;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                display: none;
-            }
-
-            .main-content {
-                margin-left: 0;
-                padding: 20px;
-            }
-
-            .navbar {
-                padding: 12px 20px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            h1 {
-                font-size: 1.8rem;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
+            color: #C0392B;
         }
 
         .key-point {
-            background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 15px 0;
-            border-left: 5px solid var(--primary-purple);
-            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.2);
+            background-color: var(--light-purple);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-left: 4px solid var(--primary-purple);
         }
 
         .key-point strong {
@@ -417,39 +329,34 @@
         .syntax-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 0.9rem;
-            border-radius: 15px;
+            margin: 12px 0;
+            font-size: 0.85rem;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         .syntax-table th, .syntax-table td {
             border: none;
-            padding: 12px 15px;
+            padding: 10px 12px;
             text-align: left;
         }
 
         .syntax-table th {
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background-color: var(--primary-blue);
             color: white;
             font-weight: 700;
         }
 
         .syntax-table tr:nth-child(even) {
-            background: #f8f9ff;
-        }
-
-        .syntax-table tr:hover {
-            background: #e8f4fd;
+            background-color: var(--light-blue);
         }
 
         .check-understanding {
-            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
-            border-radius: 15px;
-            padding: 20px 25px;
-            margin: 20px 0;
-            border-left: 5px solid var(--primary-purple);
-            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.2);
+            background-color: var(--light-purple);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            border-left: 4px solid var(--primary-purple);
         }
 
         .check-understanding strong {
@@ -457,891 +364,682 @@
         }
 
         .line-by-line {
-            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-            border-radius: 15px;
-            padding: 20px 25px;
-            margin: 15px 0;
-            border-left: 5px solid #2196F3;
-            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+            background-color: #EBF5FB;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            border-left: 4px solid var(--primary-blue);
         }
 
         .line-by-line strong {
-            color: #1565C0;
+            color: #1A5276;
         }
 
         .concept-card {
-            background: white;
-            border: 2px solid #a8edea;
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 12px 0;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 10px 0;
         }
 
         .concept-card strong {
-            color: var(--primary-purple);
+            color: var(--primary-blue);
         }
 
         .note-box {
-            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
-            border: 2px solid var(--primary-pink);
-            border-radius: 15px;
-            padding: 18px 22px;
-            margin: 15px 0;
-            color: #c62828;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.2);
-        }
-
-        .emoji-float {
-            animation: bounce 2s ease infinite;
-            display: inline-block;
-        }
-
-        .gradient-text {
-            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            background-color: #FDEDEC;
+            border: 2px solid #E74C3C;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            color: #C0392B;
+            font-size: 0.9rem;
         }
 
         .chapter-badge {
             display: inline-block;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background-color: var(--primary-blue);
             color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
+            padding: 5px 14px;
+            border-radius: 18px;
+            font-size: 0.75rem;
             font-weight: 700;
             margin-bottom: 10px;
         }
 
         .fun-fact {
-            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
-            border-radius: 15px;
-            padding: 15px 20px;
-            margin: 15px 0;
+            background-color: var(--light-orange);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 12px 0;
             border: 2px dashed var(--primary-orange);
             text-align: center;
+            font-size: 0.9rem;
         }
 
-        .emoji-row {
-            font-size: 1.5rem;
-            margin: 10px 0;
+        .fun-fact strong {
+            color: #D35400;
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                display: flex;
+                gap: 20px;
+                padding: 25px;
+                margin-top: 70px;
+            }
+
+            .sidebar {
+                display: block;
+                position: fixed;
+                width: 260px;
+                top: 95px;
+                left: 25px;
+                bottom: 60px;
+                background-color: var(--white);
+                border-radius: 16px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+                border: 1px solid var(--border-color);
+                padding: 20px 0;
+            }
+
+            .sidebar-title {
+                text-align: center;
+                padding: 10px 20px 15px;
+            }
+
+            .sidebar li {
+                margin: 4px 12px;
+                padding: 12px 18px;
+            }
+
+            .sidebar li.active {
+                background-color: var(--primary-blue);
+                color: white;
+            }
+
+            .main-content {
+                flex: 1;
+                margin-left: 290px;
+                padding: 30px;
+                max-width: 900px;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text-dark);
+                margin-left: 20px;
+                font-weight: 600;
+                padding: 8px 14px;
+                border-radius: 8px;
+                transition: all 0.2s;
+            }
+
+            .nav-links a:hover {
+                background-color: var(--light-blue);
+                color: var(--primary-blue);
+            }
+
+            .menu-btn {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
         }
     </style>
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo">🐍 Python Basics with RK</div>
-        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <div class="logo">Python <span>Basics</span> with RK</div>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
         <div class="nav-links">
-            <a href="#home" onclick="showSection('home')">🏠 Home</a>
-            <a href="#variables" onclick="showSection('variables')">📚 Learn</a>
+            <a href="#home" onclick="showSection('home')">Home</a>
+            <a href="#variables" onclick="showSection('variables')">Learn</a>
         </div>
     </nav>
 
     <div class="container">
-        <aside class="sidebar">
-            <div class="sidebar-title">📖 Chapters 🐍</div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-title">Chapters</div>
             <ul>
-                <li class="active"><a href="#home" onclick="showSection('home')"><span class="emoji-icon">🏠</span> Home</a></li>
-                <li><a href="#variables" onclick="showSection('variables')"><span class="emoji-icon">📦</span> Variables</a></li>
-                <li><a href="#datatypes" onclick="showSection('datatypes')"><span class="emoji-icon">🔢</span> Data Types</a></li>
-                <li><a href="#input" onclick="showSection('input')"><span class="emoji-icon">⌨️</span> User Input</a></li>
-                <li><a href="#operators" onclick="showSection('operators')"><span class="emoji-icon">➕</span> Operators</a></li>
-                <li><a href="#conditions" onclick="showSection('conditions')"><span class="emoji-icon">🔀</span> If-Else</a></li>
-                <li><a href="#loops" onclick="showSection('loops')"><span class="emoji-icon">🔄</span> Loops</a></li>
-                <li><a href="#lists" onclick="showSection('lists')"><span class="emoji-icon">📋</span> Lists</a></li>
-                <li><a href="#dictionaries" onclick="showSection('dictionaries')"><span class="emoji-icon">📚</span> Dictionaries</a></li>
-                <li><a href="#functions" onclick="showSection('functions')"><span class="emoji-icon">⚙️</span> Functions</a></li>
+                <li class="active" onclick="showSection('home')">1. Home</li>
+                <li onclick="showSection('variables')">2. Variables</li>
+                <li onclick="showSection('datatypes')">3. Data Types</li>
+                <li onclick="showSection('input')">4. User Input</li>
+                <li onclick="showSection('operators')">5. Operators</li>
+                <li onclick="showSection('conditions')">6. If-Else</li>
+                <li onclick="showSection('loops')">7. Loops</li>
+                <li onclick="showSection('lists')">8. Lists</li>
+                <li onclick="showSection('dictionaries')">9. Dictionaries</li>
+                <li onclick="showSection('functions')">10. Functions</li>
             </ul>
-            <div class="emoji-row" style="text-align: center; margin-top: 20px;">
-                🐍 ⭐ 🚀 💜
-            </div>
         </aside>
 
         <main class="main-content">
             <!-- Section 1: Home -->
             <section id="home" class="section active">
                 <div class="hero">
-                    <div class="chapter-badge">Welcome! 🌟</div>
-                    <h1>Welcome to Python Programming! 🚀</h1>
-                    
-                    <div class="emoji-row">
-                        🐍 💻 ⭐ 🎉
-                    </div>
+                    <h1>Welcome to Python Programming!</h1>
                     
                     <div class="note-box">
-                        <strong>📝 Note:</strong> I created these notes using AI because of time constraints, but this is the exact same way I started learning Python. These notes are beginner-friendly and easy to understand. Happy learning! 💜
+                        <strong>Note:</strong> I created these notes using AI because of time constraints, but this is the exact same way I started learning Python. Happy learning!
                     </div>
                     
                     <p>Programming is like giving instructions to a computer. Just like you tell a friend what to do, you tell a computer what to do using special languages called <strong>programming languages</strong>.</p>
                     
-                    <p>Python is one of the most popular and beginner-friendly programming languages in the world. Let's start your journey! 🌈</p>
-                    
-                    <div class="emoji-row">
-                        🎯 ✨ 💪 🚀
-                    </div>
+                    <p>Python is one of the most popular and beginner-friendly programming languages in the world. Let's start your journey!</p>
                     
                     <div class="info-box">
-                        <strong>📚 What will you learn?</strong><br>
-                        ✅ Variables and Data Types<br>
-                        ✅ User Input and Output<br>
-                        ✅ Operators and Expressions<br>
-                        ✅ Decision Making (If-Else)<br>
-                        ✅ Loops (For and While)<br>
-                        ✅ Lists and Dictionaries<br>
-                        ✅ Functions
+                        <strong>What will you learn?</strong><br>
+                        Variables and Data Types<br>
+                        User Input and Output<br>
+                        Operators and Expressions<br>
+                        Decision Making (If-Else)<br>
+                        Loops (For and While)<br>
+                        Lists and Dictionaries<br>
+                        Functions
                     </div>
                     
                     <div class="tip-box">
-                        <strong>💡 How to use this website:</strong><br>
-                        👆 Click on chapters in the sidebar to navigate<br>
-                        📖 Start from the beginning and progress step by step<br>
-                        💻 Practice the code examples on your computer<br>
-                        📝 Read the "Line by Line" explanations to understand
+                        <strong>How to use:</strong><br>
+                        Tap chapters in the menu to navigate<br>
+                        Start from the beginning<br>
+                        Practice the code examples
                     </div>
                     
-                    <div class="emoji-row" style="margin-top: 20px;">
-                        🐍⬇️
-                    </div>
-                    
-                    <button class="btn" onclick="startLearning()">Start Learning →</button>
-                    
-                    <div class="emoji-row" style="margin-top: 20px;">
-                        🎉 💜 ⭐ 🚀
-                    </div>
+                    <br>
+                    <button class="btn" onclick="startLearning()">Start Learning</button>
                 </div>
             </section>
 
             <!-- Section 2: Variables -->
             <section id="variables" class="section">
-                <div class="chapter-badge">Chapter 2 📦</div>
-                <h1>📦 Variables and Naming Conventions</h1>
-                
-                <div class="emoji-row">📦 🏷️ 💡</div>
+                <div class="chapter-badge">Chapter 2</div>
+                <h1>Variables and Naming</h1>
                 
                 <h2>What is a Variable?</h2>
-                <p>A <strong>variable</strong> is like a labeled box where you can store information. You give the box a name (the label), and you can put different things inside it.</p>
+                <p>A <strong>variable</strong> is like a labeled box where you can store information. You give the box a name and put data inside it.</p>
                 
                 <div class="concept-card">
-                    <strong>💭 Think of it like this:</strong><br>
-                    Imagine you have a notebook with your name written on it. The notebook is the "variable" (the box), and your name written inside is the "value" (the data)!
+                    <strong>Think of it like this:</strong><br>
+                    Imagine you have a notebook with your name on it. The notebook is the variable, and your name inside is the value!
                 </div>
                 
-                <h2>Creating Variables in Python</h2>
-                <p>In Python, creating a variable is super easy. Just give it a name and use <code>=</code> to put a value inside!</p>
+                <h2>Creating Variables</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Creating variables in Python 🐍</span>
+                    <code># Creating variables
+age = 27
+price = 19.99
+name = "Ada Lovelace"
+is_active = True
 
-<span class="code-comment"># age is a variable that stores the number 27</span>
-<span class="code-variable">age</span> = <span class="code-number">27</span>
-
-<span class="code-comment"># price is a variable that stores 19.99</span>
-<span class="code-variable">price</span> = <span class="code-number">19.99</span>
-
-<span class="code-comment"># name is a variable that stores text (string)</span>
-<span class="code-variable">name</span> = <span class="code-string">"Ada Lovelace"</span>
-
-<span class="code-comment"># is_active stores True or False</span>
-<span class="code-variable">is_active</span> = <span class="code-keyword">True</span>
-
-<span class="code-comment"># Let's print these variables</span>
-<span class="code-function">print</span>(age)
-<span class="code-function">print</span>(price)
-<span class="code-function">print</span>(name)
-<span class="code-function">print</span>(is_active)</code>
+print(age)
+print(price)
+print(name)
+print(is_active)</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
+                <p class="output-label"><strong>Output:</strong></p>
                 <div class="output">27
 19.99
 Ada Lovelace
 True</div>
 
                 <div class="line-by-line">
-                    <strong>📝 Line by Line Explanation:</strong><br><br>
-                    <strong>age = 27</strong> - Create a variable called "age" and put 27 inside. This is an "integer" (whole number).<br><br>
-                    <strong>price = 19.99</strong> - Put 19.99 inside. Numbers with decimals are called "float".<br><br>
-                    <strong>name = "Ada Lovelace"</strong> - Text goes in quotes - that's called a "string".<br><br>
-                    <strong>is_active = True</strong> - True/False are "boolean" values.
+                    <strong>Line by Line:</strong><br><br>
+                    <strong>age = 27</strong> - Integer (whole number)<br>
+                    <strong>price = 19.99</strong> - Float (decimal)<br>
+                    <strong>name = "..."</strong> - String (text)<br>
+                    <strong>is_active = True/False</strong> - Boolean
                 </div>
                 
-                <h2>📋 Variable Naming Rules</h2>
+                <h2>Naming Rules</h2>
                 
                 <div class="type-card">
-                    <strong>✅ DO use:</strong><br>
-                    • Letters (a-z, A-Z)<br>
-                    • Numbers (0-9) - but NOT at the start<br>
-                    • Underscore (_) like first_name<br>
-                    • Start with a letter or underscore
+                    <strong>DO use:</strong><br>
+                    Letters, numbers (not at start), underscore
                 </div>
                 
                 <div class="warning-box">
-                    <strong>❌ DON'T use:</strong><br>
-                    • Python keywords (print, if, for, while)<br>
-                    • Start with a number (2name)<br>
-                    • Use spaces (use underscore instead)<br>
-                    • Special characters (@, #, $)
-                </div>
-                
-                <h2>🎨 PEP 8 Style Guide</h2>
-                <div class="tip-box">
-                    <strong>✨ Python Style Rules:</strong><br>
-                    ✅ Use <strong>snake_case</strong>: first_name, total_price<br>
-                    ✅ Use descriptive names: age not a<br>
-                    ✅ Keep it lowercase mostly
+                    <strong>DON'T use:</strong><br>
+                    Python keywords, start with number, spaces
                 </div>
 
                 <div class="fun-fact">
-                    <strong>🎉 Fun Fact:</strong> Python automatically knows what type your variable is! You don't need to tell it. This is called "dynamic typing"! 🐍
+                    <strong>Fun Fact:</strong> Python automatically knows your variable type!
                 </div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. What type does <code>balance = 0</code> have?<br>
-                    <em>💡 Answer: Integer (int) - because 0 is a whole number!</em><br><br>
-                    2. Is <code>3rd_place</code> a valid variable name?<br>
-                    <em>💡 Answer: NO! Can't start with a number! ❌</em>
+                    <strong>Check Your Understanding:</strong><br><br>
+                    1. What type is <code>balance = 0</code>?<br>
+                    <em>Answer: Integer!</em><br><br>
+                    2. Is <code>3rd_place</code> valid?<br>
+                    <em>Answer: NO! Can't start with number!</em>
                 </div>
             </section>
 
             <!-- Section 3: Data Types -->
             <section id="datatypes" class="section">
-                <div class="chapter-badge">Chapter 3 🔢</div>
-                <h1>🔢 Basic Data Types in Python</h1>
+                <div class="chapter-badge">Chapter 3</div>
+                <h1>Data Types in Python</h1>
                 
-                <div class="emoji-row">🔢 📝 💜</div>
-                
-                <h2>What are Data Types?</h2>
-                <p><strong>Data types</strong> tell the computer what kind of information we're storing. Python has several basic data types!</p>
-                
-                <div class="info-box">
-                    <strong>🤓 Python is smart!</strong><br>
-                    Python automatically figures out what type you're storing. You don't need to declare the type yourself!
-                </div>
-                
-                <h2>The Main Data Types</h2>
+                <h2>Main Data Types</h2>
                 
                 <div class="type-card">
-                    <strong>🔢 int (Integer)</strong><br>
-                    Whole numbers: 1, 25, 100, -5, 0
+                    <strong>int</strong> - Whole numbers: 1, 25, 100
                 </div>
                 
+                <div class="type-card">
+                    <strong>float</strong> - Decimals: 3.14, 9.5
+                </div>
+                
+                <div class="type-card">
+                    <strong>str</strong> - Text: "Hello"
+                </div>
+                
+                <div class="type-card">
+                    <strong>bool</strong> - True or False
+                </div>
+                
+                <div class="type-card">
+                    <strong>list</strong> - [1, 2, 3]
+                </div>
+                
+                <div class="type-card">
+                    <strong>dict</strong> - {"key": "value"}
+                </div>
+
                 <div class="code-block">
-                    <code><span class="code-comment"># Examples of integers 🧮</span>
-<span class="code-variable">age</span> = <span class="code-number">15</span>
-<span class="code-variable">score</span> = <span class="code-number">100</span>
-<span class="code-variable">temperature</span> = <span class="code-number">-10</span>
-
-<span class="code-function">print</span>(age)        <span class="code-comment"># 15</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(age))  <span class="code-comment"># &lt;class 'int'&gt;</span></code>
-                </div>
-
-                <div class="type-card">
-                    <strong>📊 float</strong><br>
-                    Numbers with decimals: 3.14, 9.5, -2.75
-                </div>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Examples of floats 📈</span>
-<span class="code-variable">height</span> = <span class="code-number">5.8</span>
-<span class="code-variable">price</span> = <span class="code-number">19.99</span>
-<span class="code-variable">pi</span> = <span class="code-number">3.14159</span>
-
-<span class="code-function">print</span>(price)     <span class="code-comment"># 19.99</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(price)) <span class="code-comment"># &lt;class 'float'&gt;</span></code>
-                </div>
-
-                <div class="type-card">
-                    <strong>📝 str (String)</strong><br>
-                    Text - always wrapped in quotes!
-                </div>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Examples of strings 📃</span>
-<span class="code-variable">name</span> = <span class="code-string">"Rahul"</span>
-<span class="code-variable">message</span> = <span class="code-string">'Hello!'</span>
-
-<span class="code-function">print</span>(name)       <span class="code-comment"># Rahul</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(name)) <span class="code-comment"># &lt;class 'str'&gt;</span></code>
-                </div>
-
-                <div class="type-card">
-                    <strong>✅ bool (Boolean)</strong><br>
-                    Only two values: True or False
-                </div>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Examples of booleans ✓✗</span>
-<span class="code-variable">is_student</span> = <span class="code-keyword">True</span>
-<span class="code-variable">has_license</span> = <span class="code-keyword">False</span>
-
-<span class="code-function">print</span>(is_student)  <span class="code-comment"># True</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(is_student)) <span class="code-comment"># &lt;class 'bool'&gt;</span></code>
-                </div>
-
-                <div class="type-card">
-                    <strong>📋 list</strong><br>
-                    Ordered collection that can change
-                </div>
-                
-                <div class="type-card">
-                    <strong>📦 tuple</strong><br>
-                    Ordered collection that CANNOT change
-                </div>
-                
-                <div class="type-card">
-                    <strong>📚 dict (Dictionary)</strong><br>
-                    Key-value pairs
+                    <code># Check type
+x = 10
+print(type(x))  # &lt;class 'int'&gt;</code>
                 </div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. Which type can be a dictionary key?<br>
-                    <em>💡 Answer: int, str, tuple, bool can be keys. Not lists or dicts!</em><br><br>
-                    2. What is output of: <code>nums = [1,2,3]; nums.append(4); print(len(nums))</code><br>
-                    <em>💡 Answer: 4 (we added one more item!)</em>
+                    <strong>Check:</strong> Which can be dictionary keys?<br>
+                    <em>Answer: int, str, tuple, bool (not list or dict)</em>
                 </div>
             </section>
 
-            <!-- Section 4: User Input -->
+            <!-- Section 4: Input -->
             <section id="input" class="section">
-                <div class="chapter-badge">Chapter 4 ⌨️</div>
-                <h1>⌨️ Getting User Input</h1>
-                
-                <div class="emoji-row">⌨️ 💬 👋</div>
-                
-                <h2>What is Input?</h2>
-                <p><strong>Input</strong> means getting information from the user. The program pauses, waits for the user to type something!</p>
-                
-                <div class="concept-card">
-                    <strong>💭 Think of it like this:</strong><br>
-                    When you use an ATM and type your PIN, that's input. When you fill out a form online, that's input too!
-                </div>
+                <div class="chapter-badge">Chapter 4</div>
+                <h1>Getting User Input</h1>
                 
                 <h2>The input() Function</h2>
-                <p>The <code>input()</code> function reads what the user types and returns it as text (string).</p>
+                <p>input() reads what user types and returns it as text (string).</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># The simplest input example 👋</span>
-<span class="code-variable">name</span> = <span class="code-function">input</span>(<span class="code-string">"What is your name? "</span>)
-<span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + name + <span class="code-string">"!"</span>)</code>
+                    <code>name = input("What is your name? ")
+print("Hello, " + name + "!")</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 If user types "Rahul":</strong></p>
+                <p class="output-label"><strong>If user types "Rahul":</strong></p>
                 <div class="output">What is your name? Rahul
 Hello, Rahul!</div>
                 
                 <div class="warning-box">
-                    <strong>⚠️ Important!</strong><br>
-                    input() ALWAYS returns a string! To use as a number, convert it!
+                    <strong>Important!</strong> input() always returns a string!
                 </div>
                 
-                <h2>Converting Input to Numbers</h2>
+                <h2>Convert to Numbers</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Example: Getting a number 🔢</span>
-
-<span class="code-comment"># Step 1: Get input as string</span>
-<span class="code-variable">age_str</span> = <span class="code-function">input</span>(<span class="code-string">"Enter your age: "</span>)
-
-<span class="code-comment"># Step 2: Convert string to integer</span>
-<span class="code-variable">age</span> = <span class="code-function">int</span>(age_str)
-<span class="code-function">print</span>(<span class="code-string">"Next year: "</span> + <span class="code-function">str</span>(age + 1))</code>
+                    <code>age = int(input("Enter age: "))
+print("Next year:", age + 1)</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 If user enters "15":</strong></p>
-                <div class="output">Enter your age: 15
+                <p class="output-label"><strong>If user enters "15":</strong></p>
+                <div class="output">Enter age: 15
 Next year: 16</div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. What happens if user types "twenty" and you call int()?<br>
-                    <em>💡 Answer: Program crashes with ValueError! ❌</em><br><br>
-                    2. One-line to ask price and store as float?<br>
-                    <em>💡 Answer: price = float(input("Enter price: "))</em>
+                    <strong>Check:</strong> One line to get price as float?<br>
+                    <em>Answer: price = float(input("Price: "))</em>
                 </div>
             </section>
 
             <!-- Section 5: Operators -->
             <section id="operators" class="section">
-                <div class="chapter-badge">Chapter 5 ➕</div>
-                <h1>➕ Operators in Python</h1>
+                <div class="chapter-badge">Chapter 5</div>
+                <h1>Operators</h2>
                 
-                <div class="emoji-row">➖ ✖️ ➗ 🧮</div>
-                
-                <h2>What are Operators?</h2>
-                <p><strong>Operators</strong> are symbols that tell Python to perform operations. Like math symbols!</p>
-                
-                <h2>Arithmetic Operators</h2>
+                <h2>Arithmetic</h2>
                 
                 <table class="syntax-table">
-                    <tr>
-                        <th>📐 Op</th>
-                        <th>📝 Name</th>
-                        <th>💻 Example</th>
-                        <th>📤 Result</th>
-                    </tr>
-                    <tr>
-                        <td>+</td>
-                        <td>Addition</td>
-                        <td>5 + 3</td>
-                        <td>8</td>
-                    </tr>
-                    <tr>
-                        <td>-</td>
-                        <td>Subtraction</td>
-                        <td>10 - 4</td>
-                        <td>6</td>
-                    </tr>
-                    <tr>
-                        <td>*</td>
-                        <td>Multiplication</td>
-                        <td>4 * 3</td>
-                        <td>12</td>
-                    </tr>
-                    <tr>
-                        <td>/</td>
-                        <td>Division</td>
-                        <td>15 / 3</td>
-                        <td>5.0</td>
-                    </tr>
-                    <tr>
-                        <td>%</td>
-                        <td>Modulus</td>
-                        <td>17 % 5</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>**</td>
-                        <td>Power</td>
-                        <td>2 ** 3</td>
-                        <td>8</td>
-                    </tr>
+                    <tr><th>Op</th><th>Name</th><th>Ex</th><th>Result</th></tr>
+                    <tr><td>+</td><td>Add</td><td>5+3</td><td>8</td></tr>
+                    <tr><td>-</td><td>Sub</td><td>10-4</td><td>6</td></tr>
+                    <tr><td>*</td><td>Mul</td><td>4*3</td><td>12</td></tr>
+                    <tr><td>/</td><td>Div</td><td>15/3</td><td>5</td></tr>
+                    <tr><td>%</td><td>Mod</td><td>17%5</td><td>2</td></tr>
+                    <tr><td>**</td><td>Power</td><td>2**3</td><td>8</td></tr>
                 </table>
                 
-                <h2>Comparison Operators</h2>
+                <h2>Comparison</h2>
                 
                 <table class="syntax-table">
-                    <tr>
-                        <th>📐 Op</th>
-                        <th>📝 Meaning</th>
-                        <th>💻 Example</th>
-                        <th>📤 Result</th>
-                    </tr>
-                    <tr>
-                        <td>==</td>
-                        <td>Equal to</td>
-                        <td>5 == 5</td>
-                        <td>True</td>
-                    </tr>
-                    <tr>
-                        <td>!=</td>
-                        <td>Not equal</td>
-                        <td>5 != 3</td>
-                        <td>True</td>
-                    </tr>
-                    <tr>
-                        <td>></td>
-                        <td>Greater than</td>
-                        <td>7 > 3</td>
-                        <td>True</td>
-                    </tr>
+                    <tr><th>Op</th><th>Meaning</th><th>Ex</th><th>Result</th></tr>
+                    <tr><td>==</td><td>Equal</td><td>5==5</td><td>True</td></tr>
+                    <tr><td>!=</td><td>Not Equal</td><td>5!=3</td><td>True</td></tr>
+                    <tr><td>></td><td>Greater</td><td>7>3</td><td>True</td></tr>
                 </table>
                 
                 <div class="key-point">
-                    <strong>⚠️ Important:</strong> Use == for comparison, not = (which is for assignment)!
+                    <strong>Remember:</strong> == is comparison, = is assignment!
                 </div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. What is <code>10 + 5 * 2</code>?<br>
-                    <em>💡 Answer: 20 (multiplication first: 5*2=10, then 10+10=20)</em><br><br>
-                    2. What does <code>17 % 5</code> return?<br>
-                    <em>💡 Answer: 2 (remainder when 17 divided by 5)</em>
+                    <strong>Check:</strong> What is 10 + 5 * 2?<br>
+                    <em>Answer: 20 (multiplication first!)</em>
                 </div>
             </section>
 
             <!-- Section 6: If-Else -->
             <section id="conditions" class="section">
-                <div class="chapter-badge">Chapter 6 🔀</div>
-                <h1>🔀 If-Else Conditions</h1>
-                
-                <div class="emoji-row">🔀 🤔 ✅</div>
-                
-                <h2>Making Decisions</h2>
-                <p>In real life, we make decisions: "If it's raining, take umbrella. Otherwise, wear sunglasses." Programs do the same!</p>
-                
-                <div class="concept-card">
-                    <strong>💭 Think of it like this:</strong><br>
-                    Conditional statements are like crossroads. The program checks a condition and decides which path to take!
-                </div>
+                <div class="chapter-badge">Chapter 6</div>
+                <h1>If-Else Conditions</h1>
                 
                 <h2>The if Statement</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Check if student passed ✅</span>
-<span class="code-variable">score</span> = <span class="code-number">85</span>
-
-<span class="code-keyword">if</span> score >= <span class="code-number">50</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You passed! 🎉"</span>)</code>
+                    <code>score = 85
+if score >= 50:
+    print("You passed!")</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
-                <div class="output">You passed! 🎉</div>
-                
-                <h2>if-else Statement</h2>
+                <h2>if-else</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Check if adult or minor 👶👴</span>
-<span class="code-variable">age</span> = <span class="code-number">15</span>
-
-<span class="code-keyword">if</span> age >= <span class="code-number">18</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You are an adult! 👨"</span>)
-<span class="code-keyword">else</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You are a minor. 👶"</span>)</code>
+                    <code>age = 15
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
-                <div class="output">You are a minor. 👶</div>
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">Minor</div>
                 
-                <h2>if-elif-else Statement</h2>
+                <h2>if-elif-else</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Grade calculator 📊</span>
-<span class="code-variable">score</span> = <span class="code-number">85</span>
-
-<span class="code-keyword">if</span> score >= <span class="code-number">90</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"A ⭐"</span>
-<span class="code-keyword">elif</span> score >= <span class="code-number">80</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"B 👍"</span>
-<span class="code-keyword">elif</span> score >= <span class="code-number">70</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"C 📝"</span>
-<span class="code-keyword">else</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"D 📚"</span>
-
-<span class="code-function">print</span>(<span class="code-string">"Your grade: "</span> + grade)</code>
+                    <code>score = 85
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "D"
+print("Grade:", grade)</code>
                 </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">Grade: B</div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. What grade for score = 85?<br>
-                    <em>💡 Answer: B (because 85>=80 is True, but 85>=90 is False)</em>
+                    <strong>Check:</strong> Grade for score 85?<br>
+                    <em>Answer: B (85>=80 is True)</em>
                 </div>
             </section>
 
             <!-- Section 7: Loops -->
             <section id="loops" class="section">
-                <div class="chapter-badge">Chapter 7 🔄</div>
-                <h1>🔄 Loops in Python</h1>
+                <div class="chapter-badge">Chapter 7</div>
+                <h1>Loops</h1>
                 
-                <div class="emoji-row">🔄 ♾️ 🔁</div>
-                
-                <h2>Why Use Loops?</h2>
-                <p>Need to print "Hello" 100 times? Writing it 100 times is exhausting! Loops let you repeat code without rewriting!</p>
-                
-                <div class="info-box">
-                    <strong>📚 Two Main Types:</strong><br>
-                    1. <strong>for loop</strong> - Know how many times to repeat<br>
-                    2. <strong>while loop</strong> - Don't know how many times
-                </div>
-                
-                <h2>The for Loop</h2>
+                <h2>for Loop</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Print numbers 1 to 5 🔢</span>
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>):
-    <span class="code-function">print</span>(i)</code>
+                    <code>for i in range(1, 6):
+    print(i)</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
+                <p class="output-label"><strong>Output:</strong></p>
                 <div class="output">1
 2
 3
 4
 5</div>
                 
-                <h2>How range() Works</h2>
+                <h2>How range() works</h2>
+                <p>range(1, 6) gives 1, 2, 3, 4, 5 (not including 6)</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># range(n) - 0 to n-1</span>
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">5</span>):
-    <span class="code-function">print</span>(i)  <span class="code-comment"># 0,1,2,3,4</span>
-
-<span class="code-comment"># range(start, end, step)</span>
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">0</span>, <span class="code-number">10</span>, <span class="code-number">2</span>):
-    <span class="code-function">print</span>(i)  <span class="code-comment"># 0,2,4,6,8 (even numbers!)</span></code>
+                    <code># Even numbers 0 to 8
+for i in range(0, 10, 2):
+    print(i)</code>
                 </div>
                 
-                <h2>The while Loop</h2>
+                <h2>while Loop</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Countdown from 5 🚀</span>
-<span class="code-variable">count</span> = <span class="code-number">5</span>
-
-<span class="code-keyword">while</span> count > <span class="code-number">0</span>:
-    <span class="code-function">print</span>(count)
-    <span class="code-variable">count</span> = count - <span class="code-number">1</span>
-
-<span class="code-function">print</span>(<span class="code-string">"Blast off! 🚀"</span>)</code>
+                    <code>count = 5
+while count > 0:
+    print(count)
+    count = count - 1
+print("Blast off!")</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
+                <p class="output-label"><strong>Output:</strong></p>
                 <div class="output">5
 4
 3
 2
 1
-Blast off! 🚀</div>
+Blast off!</div>
                 
                 <div class="warning-box">
-                    <strong>⚠️ Warning!</strong><br>
-                    Always make sure while loop condition becomes False! Or it runs forever!
+                    <strong>Warning:</strong> Make sure while loop condition becomes False!
                 </div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. How many times does <code>for i in range(1,6):</code> run?<br>
-                    <em>💡 Answer: 5 times (1,2,3,4,5)</em>
+                    <strong>Check:</strong> How many times does range(1,6) run?<br>
+                    <em>Answer: 5 times (1,2,3,4,5)</em>
                 </div>
             </section>
 
             <!-- Section 8: Lists -->
             <section id="lists" class="section">
-                <div class="chapter-badge">Chapter 8 📋</div>
-                <h1>📋 Lists in Python</h1>
-                
-                <div class="emoji-row">📋 🗂️ 📝</div>
-                
-                <h2>What is a List?</h2>
-                <p>A <strong>list</strong> stores multiple items in one variable. Like a shopping list!</p>
-                
-                <div class="concept-card">
-                    <strong>💭 Think of it like this:</strong><br>
-                    A list is like a train with cars. Each car has a number, you can add or remove cars!
-                </div>
+                <div class="chapter-badge">Chapter 8</div>
+                <h1>Lists</h1>
                 
                 <h2>Creating a List</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Creating lists 📋</span>
-<span class="code-variable">numbers</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
-<span class="code-variable">names</span> = [<span class="code-string">"Rahul"</span>, <span class="code-string">"Priya"</span>, <span class="code-string">"Amit"</span>]
+                    <code>numbers = [1, 2, 3, 4, 5]
+names = ["Rahul", "Priya", "Amit"]
 
-<span class="code-function">print</span>(numbers)  <span class="code-comment"># [1, 2, 3, 4, 5]</span>
-<span class="code-function">print</span>(names)    <span class="code-comment"># ['Rahul', 'Priya', 'Amit']</span></code>
+print(numbers)
+print(names)</code>
                 </div>
                 
                 <h2>Accessing Items</h2>
-                <p>Each item has an <strong>index</strong>. Python starts from <strong>0</strong>!</p>
+                <p>Python starts counting from 0!</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Accessing list items 🔍</span>
-<span class="code-variable">fruits</span> = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>]
-
-<span class="code-function">print</span>(fruits[<span class="code-number">0</span>])   <span class="code-comment"># apple (first!)</span>
-<span class="code-function">print</span>(fruits[<span class="code-number">1</span>])   <span class="code-comment"># banana</span>
-<span class="code-function">print</span>(fruits[-<span class="code-number">1</span>])   <span class="code-comment"># cherry (last!)</span></code>
+                    <code>fruits = ["apple", "banana", "cherry"]
+print(fruits[0])   # apple
+print(fruits[1])   # banana
+print(fruits[-1])  # cherry (last)</code>
                 </div>
                 
                 <h2>Modifying Lists</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Modifying lists ✏️</span>
-<span class="code-variable">colors</span> = [<span class="code-string">"red"</span>, <span class="code-string">"green"</span>, <span class="code-string">"blue"</span>]
-
-colors.<span class="code-function">append</span>(<span class="code-string">"purple"</span>)  <span class="code-comment"># Add to end</span>
-colors.<span class="code-function">insert</span>(<span class="code-number">1</span>, <span class="code-string">"orange"</span>)   <span class="code-comment"># Insert at index 1</span>
-colors.<span class="code-function">remove</span>(<span class="code-string">"green"</span>)      <span class="code-comment"># Remove by value</span>
-colors.<span class="code-function">pop</span>()                  <span class="code-comment"># Remove last item</span>
-
-<span class="code-function">print</span>(colors)</code>
+                    <code>colors = ["red", "green", "blue"]
+colors.append("purple")   # Add
+colors.insert(1, "orange") # Insert
+colors.remove("green")    # Remove
+print(colors)</code>
                 </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">['red', 'orange', 'blue', 'purple']</div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. fruits = ["a","b","c"]; fruits[1:2] = ?<br>
-                    <em>💡 Answer: ["b"]</em>
+                    <strong>Check:</strong> fruits[1:2] for ["a","b","c"]?<br>
+                    <em>Answer: ["b"]</em>
                 </div>
             </section>
 
             <!-- Section 9: Dictionaries -->
             <section id="dictionaries" class="section">
-                <div class="chapter-badge">Chapter 9 📚</div>
-                <h1>📚 Dictionaries in Python</h1>
+                <div class="chapter-badge">Chapter 9</div>
+                <h1>Dictionaries</h1>
                 
-                <div class="emoji-row">📚 🔑 🗝️</div>
-                
-                <h2>What is a Dictionary?</h2>
-                <p>A <strong>dictionary</strong> stores key-value pairs. Like a real dictionary!</p>
-                
-                <div class="concept-card">
-                    <strong>💭 Think of it like this:</strong><br>
-                    Like a phonebook - you look up a name (key) to find the phone number (value)!
-                </div>
-                
-                <h2>Creating a Dictionary</h2>
+                <h2>Creating</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Creating a dictionary 📖</span>
-<span class="code-variable">person</span> = {
-    <span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>,
-    <span class="code-string">"age"</span>: <span class="code-number">15</span>,
-    <span class="code-string">"city"</span>: <span class="code-string">"Mumbai"</span>
+                    <code>person = {
+    "name": "Rahul",
+    "age": 15,
+    "city": "Mumbai"
 }
 
-<span class="code-function">print</span>(person[<span class="code-string">"name"</span>])  <span class="code-comment"># Rahul</span>
-<span class="code-function">print</span>(person.<span class="code-function">get</span>(<span class="code-string">"age"</span>))    <span class="code-comment"># 15</span></code>
+print(person["name"])
+print(person.get("age"))</code>
                 </div>
                 
-                <h2>Modifying Dictionaries</h2>
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">Rahul
+15</div>
+                
+                <h2>Adding/Changing</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Adding and changing values ✏️</span>
-<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>}
+                    <code>person = {"name": "Rahul"}
+person["email"] = "r@email.com"
+person["age"] = 16
+print(person)</code>
+                </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">{'name': 'Rahul', 'email': 'r@email.com', 'age': 16}</div>
 
-person[<span class="code-string">"email"</span>] = <span class="code-string">"rahul@email.com"</span>  <span class="code-comment"># Add new</span>
-person[<span class="code-string">"age"</span>] = <span class="code-number">16</span>                    <span class="code-comment"># Change</span>
-
-<span class="code-function">print</span>(person)</code>
+                <div class="check-understanding">
+                    <strong>Check:</strong> get("x", "N/A") if x not exist?<br>
+                    <em>Answer: "N/A"</em>
                 </div>
             </section>
 
             <!-- Section 10: Functions -->
             <section id="functions" class="section">
-                <div class="chapter-badge">Chapter 10 ⚙️</div>
-                <h1>⚙️ Functions in Python</h1>
-                
-                <div class="emoji-row">⚙️ 🔧 🛠️</div>
-                
-                <h2>What is a Function?</h2>
-                <p>A <strong>function</strong> is reusable code. Define once, use many times!</p>
-                
-                <div class="concept-card">
-                    <strong>💭 Think of it like this:</strong><br>
-                    A function is like a recipe - write instructions once, follow anytime!
-                </div>
+                <div class="chapter-badge">Chapter 10</div>
+                <h1>Functions</h1>
                 
                 <h2>Creating a Function</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Define a function 🛠️</span>
-<span class="code-keyword">def</span> <span class="code-function">greet</span>():
-    <span class="code-function">print</span>(<span class="code-string">"Hello! 👋"</span>)
-    <span class="code-function">print</span>(<span class="code-string">"Welcome to Python! 🐍"</span>)
+                    <code>def greet():
+    print("Hello!")
+    print("Welcome!")
 
-<span class="code-comment"># Call the function</span>
-<span class="code-function">greet</span>()
-<span class="code-function">greet</span>()</code>
+greet()
+greet()</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
-                <div class="output">Hello! 👋
-Welcome to Python! 🐍
-Hello! 👋
-Welcome to Python! 🐍</div>
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">Hello!
+Welcome!
+Hello!
+Welcome!</div>
                 
-                <h2>Function with Parameters</h2>
+                <h2>With Parameters</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Function with parameters 📝</span>
-<span class="code-keyword">def</span> <span class="code-function">greet</span>(name):
-    <span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + name + <span class="code-string">"! 🎉"</span>)
+                    <code>def greet(name):
+    print("Hello, " + name + "!")
 
-<span class="code-function">greet</span>(<span class="code-string">"Rahul"</span>)
-<span class="code-function">greet</span>(<span class="code-string">"Priya"</span>)</code>
+greet("Rahul")
+greet("Priya")</code>
                 </div>
                 
-                <p class="output-label"><strong>📤 Output:</strong></p>
-                <div class="output">Hello, Rahul! 🎉
-Hello, Priya! 🎉</div>
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">Hello, Rahul!
+Hello, Priya!</div>
                 
-                <h2>Return Values</h2>
+                <h2>Return Value</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Function with return value 📤</span>
-<span class="code-keyword">def</span> <span class="code-function">add</span>(a, b):
-    <span class="code-keyword">return</span> a + b
+                    <code>def add(a, b):
+    return a + b
 
-<span class="code-variable">result</span> = <span class="code-function">add</span>(<span class="code-number">5</span>, <span class="code-number">3</span>)
-<span class="code-function">print</span>(result)  <span class="code-comment"># 8</span></code>
+result = add(5, 3)
+print(result)</code>
                 </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">8</div>
 
                 <div class="check-understanding">
-                    <strong>✏️ Check Your Understanding:</strong><br><br>
-                    1. What does greet() return if defined as greet(name="World")?<br>
-                    <em>💡 Answer: Prints "Hello, World! 🎉" (uses default value)</em>
+                    <strong>Check:</strong> greet() with default name="World"?<br>
+                    <em>Answer: Prints "Hello, World!"</em>
                 </div>
             </section>
         </main>
     </div>
 
     <footer class="footer">
-        💜 Made by RK | Happy Learning! 🐍⭐
+        Made by RK | Happy Learning!
     </footer>
 
     <script>
         function showSection(sectionId) {
-            const sections = document.querySelectorAll('.section');
-            sections.forEach(section => {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
                 section.classList.remove('active');
             });
 
-            const selectedSection = document.getElementById(sectionId);
-            if (selectedSection) {
-                selectedSection.classList.add('active');
-            }
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
 
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar li').forEach(li => {
+                li.classList.remove('active');
+            });
+            
+            // Find the correct li and make it active
             const sidebarItems = document.querySelectorAll('.sidebar li');
-            sidebarItems.forEach(item => {
-                item.classList.remove('active');
-            });
-
-            const links = document.querySelectorAll('.sidebar a');
-            links.forEach(link => {
-                if (link.getAttribute('href') === '#' + sectionId) {
-                    link.parentElement.classList.add('active');
-                }
-            });
-
-            if (window.innerWidth <= 768) {
-                document.querySelector('.sidebar').style.display = 'none';
+            const sectionMap = {
+                'home': 0, 'variables': 1, 'datatypes': 2, 'input': 3,
+                'operators': 4, 'conditions': 5, 'loops': 6, 'lists': 7,
+                'dictionaries': 8, 'functions': 9
+            };
+            if (sectionMap[sectionId] !== undefined) {
+                sidebarItems[sectionMap[sectionId]].classList.add('active');
             }
 
+            // Close mobile menu
+            document.getElementById('sidebar').classList.remove('active');
+
+            // Scroll to top
             window.scrollTo(0, 0);
         }
 
         function startLearning() {
-            const btn = document.querySelector('.btn');
-            btn.style.transform = 'scale(1.1)';
-            
-            setTimeout(() => {
-                btn.style.transform = 'scale(1)';
-                showSection('variables');
-            }, 200);
+            showSection('variables');
         }
 
-        function toggleMobileMenu() {
-            const sidebar = document.querySelector('.sidebar');
-            if (sidebar.style.display === 'none' || sidebar.style.display === '') {
-                sidebar.style.display = 'block';
-            } else {
-                sidebar.style.display = 'none';
-            }
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
         }
 
-        window.addEventListener('popstate', function(event) {
-            const hash = window.location.hash.substring(1);
-            if (hash) {
-                showSection(hash);
-            } else {
-                showSection('home');
-            }
-        });
-
+        // Handle URL hash
         document.addEventListener('DOMContentLoaded', function() {
             const hash = window.location.hash.substring(1);
             if (hash) {
