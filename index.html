@@ -3,16 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Basics with RK</title>
+    <title>🐍 Python Basics with RK</title>
     <style>
         :root {
-            --primary-blue: #4A90D9;
-            --light-blue: #E8F4FD;
-            --text-dark: #333;
-            --text-light: #666;
-            --code-bg: #f5f5f5;
+            --primary-purple: #9B59B6;
+            --primary-pink: #E91E63;
+            --primary-orange: #FF9800;
+            --primary-teal: #00BCD4;
+            --primary-green: #4CAF50;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --sidebar-gradient: linear-gradient(180deg, #a8edea 0%, #fed6e3 100%);
+            --card-gradient: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            --text-dark: #2c3e50;
+            --text-light: #5d6d7e;
+            --code-bg: #282c34;
             --white: #ffffff;
-            --border-color: #ddd;
         }
 
         * {
@@ -22,16 +27,20 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--white);
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
             color: var(--text-dark);
             line-height: 1.7;
         }
 
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
         .navbar {
-            background-color: var(--white);
-            border-bottom: 2px solid var(--primary-blue);
-            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--primary-pink);
+            padding: 12px 30px;
             position: fixed;
             top: 0;
             left: 0;
@@ -40,42 +49,62 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(155, 89, 182, 0.2);
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-blue);
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--text-dark);
             margin-left: 20px;
-            font-weight: 500;
-            transition: color 0.3s;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 20px;
         }
 
         .nav-links a:hover {
-            color: var(--primary-blue);
+            background: var(--gradient-bg);
+            color: white;
         }
 
         .container {
             display: flex;
             margin-top: 70px;
             min-height: calc(100vh - 70px);
+            padding: 20px;
+            gap: 20px;
         }
 
         .sidebar {
-            width: 240px;
-            background-color: var(--light-blue);
+            width: 260px;
+            background: var(--sidebar-gradient);
+            border-radius: 20px;
             padding: 20px 0;
             position: fixed;
-            top: 70px;
-            left: 0;
-            bottom: 50px;
+            top: 90px;
+            left: 20px;
+            bottom: 80px;
             overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+            padding: 10px 20px 20px;
+            border-bottom: 2px dashed rgba(155, 89, 182, 0.3);
+            margin-bottom: 10px;
         }
 
         .sidebar ul {
@@ -83,35 +112,49 @@
         }
 
         .sidebar li {
-            padding: 12px 20px;
+            padding: 14px 25px;
             cursor: pointer;
             transition: all 0.3s;
-            border-left: 3px solid transparent;
+            border-left: 4px solid transparent;
             font-size: 0.95rem;
+            font-weight: 600;
+            margin: 5px 10px;
+            border-radius: 12px;
         }
 
         .sidebar li:hover {
-            background-color: var(--white);
-            border-left-color: var(--primary-blue);
+            background: rgba(255, 255, 255, 0.7);
+            border-left-color: var(--primary-pink);
+            transform: translateX(5px);
         }
 
         .sidebar li.active {
-            background-color: var(--white);
-            border-left-color: var(--primary-blue);
-            font-weight: bold;
+            background: white;
+            border-left-color: var(--primary-purple);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.2);
         }
 
         .sidebar a {
             text-decoration: none;
             color: var(--text-dark);
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emoji-icon {
+            font-size: 1.2rem;
         }
 
         .main-content {
             flex: 1;
-            margin-left: 240px;
-            padding: 40px;
-            max-width: 950px;
+            margin-left: 290px;
+            padding: 30px;
+            max-width: 900px;
+            background: var(--card-gradient);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            margin-bottom: 60px;
         }
 
         .section {
@@ -124,27 +167,44 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         h1 {
-            color: var(--primary-blue);
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s ease infinite;
             margin-bottom: 20px;
-            font-size: 2rem;
+            font-size: 2.2rem;
+            font-weight: 800;
         }
 
         h2 {
-            color: var(--text-dark);
-            margin: 35px 0 15px 0;
+            color: var(--primary-purple);
+            margin: 30px 0 15px 0;
             font-size: 1.4rem;
-            border-bottom: 2px solid var(--light-blue);
+            border-bottom: 2px dashed #a8edea;
             padding-bottom: 8px;
         }
 
         h3 {
-            color: var(--text-dark);
-            margin: 25px 0 12px 0;
+            color: var(--primary-pink);
+            margin: 20px 0 12px 0;
             font-size: 1.15rem;
         }
 
@@ -164,98 +224,81 @@
 
         .btn {
             display: inline-block;
-            background-color: var(--primary-blue);
-            color: var(--white);
-            padding: 12px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 40px;
             text-decoration: none;
-            border-radius: 5px;
-            font-size: 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             border: none;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
 
         .btn:hover {
-            background-color: #3a7bc8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(74, 144, 217, 0.3);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
         }
 
         .code-block {
             background-color: var(--code-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 15px;
             padding: 20px;
             margin: 15px 0;
-            font-family: 'Consolas', 'Monaco', monospace;
+            font-family: 'Fira Code', 'Consolas', monospace;
             overflow-x: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
         }
 
         .code-block code {
-            color: #2c3e50;
+            color: #abb2bf;
             font-size: 0.9rem;
             display: block;
             white-space: pre;
             line-height: 1.8;
         }
 
-        .code-comment {
-            color: #6a9955;
-        }
-
-        .code-string {
-            color: #ce9178;
-        }
-
-        .code-keyword {
-            color: #569cd6;
-        }
-
-        .code-function {
-            color: #dcdcaa;
-        }
-
-        .code-number {
-            color: #b5cea8;
-        }
-
         .output-label {
             color: var(--text-light);
             font-size: 0.9rem;
-            margin-top: 10px;
+            margin-top: 15px;
+            font-weight: 600;
         }
 
         .output {
-            background-color: #e8f4e8;
-            border: 1px solid #c8e0c8;
-            border-radius: 8px;
+            background-color: #1e1e1e;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
             padding: 15px 20px;
             margin: 10px 0 20px 0;
-            font-family: 'Consolas', 'Monaco', monospace;
-            color: #2e7d32;
+            font-family: 'Fira Code', monospace;
+            color: #98c379;
             white-space: pre-wrap;
         }
 
         .type-card {
-            background-color: var(--light-blue);
-            border-radius: 8px;
-            padding: 15px 20px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 18px 22px;
             margin: 12px 0;
-            border-left: 4px solid var(--primary-blue);
+            border-left: 5px solid var(--primary-purple);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         .type-card strong {
-            color: var(--primary-blue);
+            color: var(--primary-purple);
         }
 
         .hero {
             text-align: center;
-            padding: 60px 20px;
+            padding: 40px 20px;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
         }
 
         .hero p {
@@ -265,60 +308,56 @@
         }
 
         .footer {
-            background-color: var(--light-blue);
+            background: rgba(255, 255, 255, 0.9);
             text-align: center;
-            padding: 15px;
+            padding: 18px;
             position: fixed;
             bottom: 0;
-            left: 240px;
+            left: 0;
             right: 0;
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-
-        .slide-up {
-            animation: slideUp 0.5s ease forwards;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+            font-size: 0.95rem;
+            color: var(--primary-purple);
+            font-weight: 600;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
         }
 
         .info-box {
-            background-color: #FFF8E1;
-            border: 1px solid #FFE082;
-            border-radius: 8px;
-            padding: 15px 20px;
+            background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+            border-radius: 15px;
+            padding: 18px 22px;
             margin: 15px 0;
+            border-left: 5px solid var(--primary-orange);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
         }
 
         .info-box strong {
-            color: #F57C00;
+            color: #e65100;
         }
 
         .tip-box {
-            background-color: #E8F5E9;
-            border: 1px solid #A5D6A7;
-            border-radius: 8px;
-            padding: 15px 20px;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-radius: 15px;
+            padding: 18px 22px;
             margin: 15px 0;
+            border-left: 5px solid var(--primary-green);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
         }
 
         .tip-box strong {
-            color: #2E7D32;
+            color: #2e7d32;
         }
 
         .warning-box {
-            background-color: #FFEBEE;
-            border: 1px solid #EF9A9A;
-            border-radius: 8px;
-            padding: 15px 20px;
+            background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+            border-radius: 15px;
+            padding: 18px 22px;
             margin: 15px 0;
+            border-left: 5px solid #c62828;
+            box-shadow: 0 4px 15px rgba(198, 40, 40, 0.2);
         }
 
         .warning-box strong {
-            color: #C62828;
+            color: #c62828;
         }
 
         @media (max-width: 768px) {
@@ -331,12 +370,8 @@
                 padding: 20px;
             }
 
-            .footer {
-                left: 0;
-            }
-
             .navbar {
-                padding: 15px 20px;
+                padding: 12px 20px;
             }
 
             .nav-links {
@@ -358,7 +393,6 @@
             border: none;
             font-size: 1.5rem;
             cursor: pointer;
-            color: var(--primary-blue);
         }
 
         @media (max-width: 768px) {
@@ -368,15 +402,16 @@
         }
 
         .key-point {
-            background-color: var(--light-blue);
-            border-radius: 8px;
-            padding: 15px 18px;
+            background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
+            border-radius: 15px;
+            padding: 18px 22px;
             margin: 15px 0;
-            border-left: 4px solid var(--primary-blue);
+            border-left: 5px solid var(--primary-purple);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.2);
         }
 
         .key-point strong {
-            color: var(--primary-blue);
+            color: var(--primary-purple);
         }
 
         .syntax-table {
@@ -384,107 +419,50 @@
             border-collapse: collapse;
             margin: 15px 0;
             font-size: 0.9rem;
+            border-radius: 15px;
+            overflow: hidden;
         }
 
         .syntax-table th, .syntax-table td {
-            border: 1px solid var(--border-color);
-            padding: 10px 15px;
+            border: none;
+            padding: 12px 15px;
             text-align: left;
         }
 
         .syntax-table th {
-            background-color: var(--light-blue);
-            color: var(--text-dark);
-        }
-
-        .code-variable {
-            color: #001080;
-            font-weight: bold;
-        }
-
-        .concept-card {
-            background-color: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 18px 22px;
-            margin: 12px 0;
-        }
-
-        .concept-card strong {
-            color: var(--primary-blue);
-        }
-
-        .example-box {
-            background-color: #FAFAFA;
-            border-left: 4px solid var(--primary-blue);
-            padding: 15px 20px;
-            margin: 15px 0;
-        }
-
-        .step-list {
-            counter-reset: step;
-            list-style: none;
-            margin: 15px 0;
-        }
-
-        .step-list li {
-            counter-increment: step;
-            margin-bottom: 12px;
-            padding-left: 35px;
-            position: relative;
-        }
-
-        .step-list li::before {
-            content: counter(step);
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 25px;
-            height: 25px;
-            background-color: var(--primary-blue);
+            background: linear-gradient(45deg, #667eea, #764ba2);
             color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 25px;
-            font-size: 0.85rem;
-            font-weight: bold;
+            font-weight: 700;
         }
 
-        .code-block .code-comment { color: #6a9955; }
-        .code-block .code-string { color: #ce9178; }
-        .code-block .code-keyword { color: #569cd6; }
-        .code-block .code-function { color: #dcdcaa; }
-        .code-block .code-number { color: #b5cea8; }
-        .code-block .code-variable { color: #001080; }
+        .syntax-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
 
-        .note-box {
-            background-color: #FFEBEE;
-            border: 1px solid #EF9A9A;
-            border-radius: 8px;
-            padding: 15px 20px;
-            margin: 15px 0;
-            color: #C62828;
-            font-size: 0.95rem;
+        .syntax-table tr:hover {
+            background: #e8f4fd;
         }
 
         .check-understanding {
-            background-color: #F3E5F5;
-            border: 1px solid #CE93D8;
-            border-radius: 8px;
-            padding: 18px 22px;
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-radius: 15px;
+            padding: 20px 25px;
             margin: 20px 0;
+            border-left: 5px solid var(--primary-purple);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.2);
         }
 
         .check-understanding strong {
-            color: #7B1FA2;
+            color: var(--primary-purple);
         }
 
         .line-by-line {
-            background-color: #E3F2FD;
-            border: 1px solid #90CAF9;
-            border-radius: 8px;
-            padding: 18px 22px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 15px;
+            padding: 20px 25px;
             margin: 15px 0;
+            border-left: 5px solid #2196F3;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
         }
 
         .line-by-line strong {
@@ -492,133 +470,171 @@
         }
 
         .concept-card {
-            background-color: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            background: white;
+            border: 2px solid #a8edea;
+            border-radius: 15px;
             padding: 18px 22px;
             margin: 12px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         .concept-card strong {
-            color: var(--primary-blue);
+            color: var(--primary-purple);
         }
 
-        .example-box {
-            background-color: #FAFAFA;
-            border-left: 4px solid var(--primary-blue);
+        .note-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px solid var(--primary-pink);
+            border-radius: 15px;
+            padding: 18px 22px;
+            margin: 15px 0;
+            color: #c62828;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.2);
+        }
+
+        .emoji-float {
+            animation: bounce 2s ease infinite;
+            display: inline-block;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .fun-fact {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-radius: 15px;
             padding: 15px 20px;
             margin: 15px 0;
-        }
-
-        .step-list {
-            counter-reset: step;
-            list-style: none;
-            margin: 15px 0;
-        }
-
-        .step-list li {
-            counter-increment: step;
-            margin-bottom: 12px;
-            padding-left: 35px;
-            position: relative;
-        }
-
-        .step-list li::before {
-            content: counter(step);
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 25px;
-            height: 25px;
-            background-color: var(--primary-blue);
-            color: white;
-            border-radius: 50%;
+            border: 2px dashed var(--primary-orange);
             text-align: center;
-            line-height: 25px;
-            font-size: 0.85rem;
-            font-weight: bold;
+        }
+
+        .emoji-row {
+            font-size: 1.5rem;
+            margin: 10px 0;
         }
     </style>
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo">Python Basics with RK</div>
+        <div class="logo">🐍 Python Basics with RK</div>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
         <div class="nav-links">
-            <a href="#home" onclick="showSection('home')">Home</a>
-            <a href="#about" onclick="showSection('variables')">Start Learning</a>
+            <a href="#home" onclick="showSection('home')">🏠 Home</a>
+            <a href="#variables" onclick="showSection('variables')">📚 Learn</a>
         </div>
     </nav>
 
     <div class="container">
         <aside class="sidebar">
+            <div class="sidebar-title">📖 Chapters 🐍</div>
             <ul>
-                <li class="active"><a href="#home" onclick="showSection('home')">1. Home</a></li>
-                <li><a href="#variables" onclick="showSection('variables')">2. Variables & Naming</a></li>
-                <li><a href="#datatypes" onclick="showSection('datatypes')">3. Data Types</a></li>
-                <li><a href="#input" onclick="showSection('input')">4. User Input</a></li>
-                <li><a href="#operators" onclick="showSection('operators')">5. Operators</a></li>
-                <li><a href="#conditions" onclick="showSection('conditions')">6. If-Else</a></li>
-                <li><a href="#loops" onclick="showSection('loops')">7. Loops</a></li>
-                <li><a href="#lists" onclick="showSection('lists')">8. Lists</a></li>
-                <li><a href="#dictionaries" onclick="showSection('dictionaries')">9. Dictionaries</a></li>
-                <li><a href="#functions" onclick="showSection('functions')">10. Functions</a></li>
+                <li class="active"><a href="#home" onclick="showSection('home')"><span class="emoji-icon">🏠</span> Home</a></li>
+                <li><a href="#variables" onclick="showSection('variables')"><span class="emoji-icon">📦</span> Variables</a></li>
+                <li><a href="#datatypes" onclick="showSection('datatypes')"><span class="emoji-icon">🔢</span> Data Types</a></li>
+                <li><a href="#input" onclick="showSection('input')"><span class="emoji-icon">⌨️</span> User Input</a></li>
+                <li><a href="#operators" onclick="showSection('operators')"><span class="emoji-icon">➕</span> Operators</a></li>
+                <li><a href="#conditions" onclick="showSection('conditions')"><span class="emoji-icon">🔀</span> If-Else</a></li>
+                <li><a href="#loops" onclick="showSection('loops')"><span class="emoji-icon">🔄</span> Loops</a></li>
+                <li><a href="#lists" onclick="showSection('lists')"><span class="emoji-icon">📋</span> Lists</a></li>
+                <li><a href="#dictionaries" onclick="showSection('dictionaries')"><span class="emoji-icon">📚</span> Dictionaries</a></li>
+                <li><a href="#functions" onclick="showSection('functions')"><span class="emoji-icon">⚙️</span> Functions</a></li>
             </ul>
+            <div class="emoji-row" style="text-align: center; margin-top: 20px;">
+                🐍 ⭐ 🚀 💜
+            </div>
         </aside>
 
         <main class="main-content">
             <!-- Section 1: Home -->
             <section id="home" class="section active">
                 <div class="hero">
-                    <h1>Welcome to Python Programming!</h1>
+                    <div class="chapter-badge">Welcome! 🌟</div>
+                    <h1>Welcome to Python Programming! 🚀</h1>
+                    
+                    <div class="emoji-row">
+                        🐍 💻 ⭐ 🎉
+                    </div>
                     
                     <div class="note-box">
-                        <strong>Note:</strong> I created these notes using AI because of time constraints, but this is the exact same way I started learning Python. These notes are beginner-friendly and easy to understand. Happy learning!
+                        <strong>📝 Note:</strong> I created these notes using AI because of time constraints, but this is the exact same way I started learning Python. These notes are beginner-friendly and easy to understand. Happy learning! 💜
                     </div>
                     
                     <p>Programming is like giving instructions to a computer. Just like you tell a friend what to do, you tell a computer what to do using special languages called <strong>programming languages</strong>.</p>
-                    <p>Python is one of the most popular and beginner-friendly programming languages in the world. Let's start your journey!</p>
+                    
+                    <p>Python is one of the most popular and beginner-friendly programming languages in the world. Let's start your journey! 🌈</p>
+                    
+                    <div class="emoji-row">
+                        🎯 ✨ 💪 🚀
+                    </div>
                     
                     <div class="info-box">
-                        <strong>What will you learn?</strong><br>
-                        ✓ Variables and Data Types<br>
-                        ✓ User Input and Output<br>
-                        ✓ Operators and Expressions<br>
-                        ✓ Decision Making (If-Else)<br>
-                        ✓ Loops (For and While)<br>
-                        ✓ Lists and Dictionaries<br>
-                        ✓ Functions
+                        <strong>📚 What will you learn?</strong><br>
+                        ✅ Variables and Data Types<br>
+                        ✅ User Input and Output<br>
+                        ✅ Operators and Expressions<br>
+                        ✅ Decision Making (If-Else)<br>
+                        ✅ Loops (For and While)<br>
+                        ✅ Lists and Dictionaries<br>
+                        ✅ Functions
                     </div>
                     
                     <div class="tip-box">
-                        <strong>How to use this website:</strong><br>
-                        • Click on chapters in the sidebar to navigate<br>
-                        • Start from the beginning and progress step by step<br>
-                        • Practice the code examples on your computer<br>
-                        • Read the "Line by Line" explanations to understand each code
+                        <strong>💡 How to use this website:</strong><br>
+                        👆 Click on chapters in the sidebar to navigate<br>
+                        📖 Start from the beginning and progress step by step<br>
+                        💻 Practice the code examples on your computer<br>
+                        📝 Read the "Line by Line" explanations to understand
+                    </div>
+                    
+                    <div class="emoji-row" style="margin-top: 20px;">
+                        🐍⬇️
                     </div>
                     
                     <button class="btn" onclick="startLearning()">Start Learning →</button>
+                    
+                    <div class="emoji-row" style="margin-top: 20px;">
+                        🎉 💜 ⭐ 🚀
+                    </div>
                 </div>
             </section>
 
-            <!-- Section 2: Variables & Naming -->
+            <!-- Section 2: Variables -->
             <section id="variables" class="section">
-                <h1>Variables and Naming Conventions</h1>
+                <div class="chapter-badge">Chapter 2 📦</div>
+                <h1>📦 Variables and Naming Conventions</h1>
+                
+                <div class="emoji-row">📦 🏷️ 💡</div>
                 
                 <h2>What is a Variable?</h2>
                 <p>A <strong>variable</strong> is like a labeled box where you can store information. You give the box a name (the label), and you can put different things inside it.</p>
                 
                 <div class="concept-card">
-                    <strong>Think of it like this:</strong><br>
+                    <strong>💭 Think of it like this:</strong><br>
                     Imagine you have a notebook with your name written on it. The notebook is the "variable" (the box), and your name written inside is the "value" (the data)!
                 </div>
                 
                 <h2>Creating Variables in Python</h2>
-                <p>In Python, creating a variable is super easy. You just give it a name and use the <code>=</code> sign to put a value inside it.</p>
+                <p>In Python, creating a variable is super easy. Just give it a name and use <code>=</code> to put a value inside!</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Creating variables in Python</span>
+                    <code><span class="code-comment"># Creating variables in Python 🐍</span>
 
 <span class="code-comment"># age is a variable that stores the number 27</span>
 <span class="code-variable">age</span> = <span class="code-number">27</span>
@@ -626,389 +642,248 @@
 <span class="code-comment"># price is a variable that stores 19.99</span>
 <span class="code-variable">price</span> = <span class="code-number">19.99</span>
 
-<span class="code-comment"># name is a variable that stores text (called a string)</span>
+<span class="code-comment"># name is a variable that stores text (string)</span>
 <span class="code-variable">name</span> = <span class="code-string">"Ada Lovelace"</span>
 
-<span class="code-comment"># is_active is a variable that stores True or False</span>
+<span class="code-comment"># is_active stores True or False</span>
 <span class="code-variable">is_active</span> = <span class="code-keyword">True</span>
 
-<span class="code-comment"># Let's print these variables to see their values</span>
+<span class="code-comment"># Let's print these variables</span>
 <span class="code-function">print</span>(age)
 <span class="code-function">print</span>(price)
 <span class="code-function">print</span>(name)
 <span class="code-function">print</span>(is_active)</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
+                <p class="output-label"><strong>📤 Output:</strong></p>
                 <div class="output">27
 19.99
 Ada Lovelace
 True</div>
 
                 <div class="line-by-line">
-                    <strong>Line by Line Explanation:</strong><br><br>
-                    <strong>age = 27</strong> - We create a variable called "age" and put the number 27 inside it. In Python, the number 27 is called an "integer" (whole number).<br><br>
-                    <strong>price = 19.99</strong> - We create a variable called "price" and put 19.99 inside it. Numbers with decimal points are called "float" in Python.<br><br>
-                    <strong>name = "Ada Lovelace"</strong> - We create a variable called "name" and put text inside it. Text in programming is called a "string" - it's always wrapped in quotes (either " " or ' ').<br><br>
-                    <strong>is_active = True</strong> - We create a variable called "is_active" and put True inside it. True and False are called "boolean" values - they represent something being either true or false.
+                    <strong>📝 Line by Line Explanation:</strong><br><br>
+                    <strong>age = 27</strong> - Create a variable called "age" and put 27 inside. This is an "integer" (whole number).<br><br>
+                    <strong>price = 19.99</strong> - Put 19.99 inside. Numbers with decimals are called "float".<br><br>
+                    <strong>name = "Ada Lovelace"</strong> - Text goes in quotes - that's called a "string".<br><br>
+                    <strong>is_active = True</strong> - True/False are "boolean" values.
                 </div>
                 
-                <h2>Variable Naming Rules</h2>
-                <p>You can name your variables almost anything, but there are some rules you must follow:</p>
+                <h2>📋 Variable Naming Rules</h2>
                 
                 <div class="type-card">
-                    <strong>✓ DO use:</strong><br>
+                    <strong>✅ DO use:</strong><br>
                     • Letters (a-z, A-Z)<br>
                     • Numbers (0-9) - but NOT at the start<br>
-                    • Underscore (_) - like first_name<br>
+                    • Underscore (_) like first_name<br>
                     • Start with a letter or underscore
                 </div>
                 
                 <div class="warning-box">
-                    <strong>✗ DON'T use:</strong><br>
-                    • Python keywords (like print, if, for, while)<br>
-                    • Start with a number (like 2name)<br>
+                    <strong>❌ DON'T use:</strong><br>
+                    • Python keywords (print, if, for, while)<br>
+                    • Start with a number (2name)<br>
                     • Use spaces (use underscore instead)<br>
-                    • Special characters (@, #, $, %)
+                    • Special characters (@, #, $)
                 </div>
                 
-                <h3>Good vs Bad Variable Names</h3>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Good variable names - clear and descriptive</span>
-<span class="code-variable">student_name</span> = <span class="code-string">"Rahul"</span>
-<span class="code-variable">student_age</span> = <span class="code-number">15</span>
-<span class="code-variable">total_price</span> = <span class="code-number">99.99</span>
-<span class="code-variable">is_passed</span> = <span class="code-keyword">True</span>
-
-<span class="code-comment"># Bad variable names - avoid these!</span>
-<span class="code-comment"># x = "Rahul"           # Not descriptive!</span>
-<span class="code-comment"># 2name = "Rahul"      # Can't start with number!</span>
-<span class="code-comment"># student name = "Rahul"  # Can't use spaces!</span>
-<span class="code-comment"># print = 5            # Can't use Python keywords!</span></code>
-                </div>
-                
-                <h2>PEP 8 Style Guide</h2>
-                <p>PEP 8 is a set of rules for writing clean Python code. Following these rules makes your code easier to read:</p>
-                
+                <h2>🎨 PEP 8 Style Guide</h2>
                 <div class="tip-box">
-                    <strong>Python Style Rules (PEP 8):</strong><br>
-                    ✓ Use <strong>snake_case</strong> for variables: first_name, total_price<br>
-                    ✓ Use descriptive names: age not a, student_name not sn<br>
-                    ✓ Use lowercase letters mostly
+                    <strong>✨ Python Style Rules:</strong><br>
+                    ✅ Use <strong>snake_case</strong>: first_name, total_price<br>
+                    ✅ Use descriptive names: age not a<br>
+                    ✅ Keep it lowercase mostly
                 </div>
-                
-                <h2>How Python Actually Works</h2>
-                <p>Here's something interesting about Python:</p>
-                
-                <div class="info-box">
-                    <strong>Python is smart!</strong><br>
-                    When you write <code>age = 27</code>, Python automatically knows that age should be an integer. You don't need to tell Python what type it is - Python figures it out by itself! This is called "dynamic typing".
+
+                <div class="fun-fact">
+                    <strong>🎉 Fun Fact:</strong> Python automatically knows what type your variable is! You don't need to tell it. This is called "dynamic typing"! 🐍
                 </div>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What type does <code>balance = 0</code> have right after the assignment?<br>
-                    <em>Answer: It will be an integer (int) because 0 is a whole number.</em><br><br>
-                    2. Is <code>3rd_place</code> a valid variable name? Why or why not?<br>
-                    <em>Answer: NO! Variable names cannot start with a number. It would cause an error.</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. What type does <code>balance = 0</code> have?<br>
+                    <em>💡 Answer: Integer (int) - because 0 is a whole number!</em><br><br>
+                    2. Is <code>3rd_place</code> a valid variable name?<br>
+                    <em>💡 Answer: NO! Can't start with a number! ❌</em>
                 </div>
             </section>
 
             <!-- Section 3: Data Types -->
             <section id="datatypes" class="section">
-                <h1>Basic Data Types in Python</h1>
+                <div class="chapter-badge">Chapter 3 🔢</div>
+                <h1>🔢 Basic Data Types in Python</h1>
+                
+                <div class="emoji-row">🔢 📝 💜</div>
                 
                 <h2>What are Data Types?</h2>
-                <p><strong>Data types</strong> tell the computer what kind of information we're storing. Python has several basic data types that you'll use all the time.</p>
+                <p><strong>Data types</strong> tell the computer what kind of information we're storing. Python has several basic data types!</p>
                 
                 <div class="info-box">
-                    <strong>Python automatically detects the type!</strong><br>
-                    Unlike some other languages (like C++ or Java), Python automatically figures out what type of data you're storing. You don't need to declare the type yourself.
+                    <strong>🤓 Python is smart!</strong><br>
+                    Python automatically figures out what type you're storing. You don't need to declare the type yourself!
                 </div>
                 
                 <h2>The Main Data Types</h2>
                 
                 <div class="type-card">
-                    <strong>int (Integer)</strong><br>
-                    Whole numbers - no decimal points. Like: 1, 25, 100, -5, 0
+                    <strong>🔢 int (Integer)</strong><br>
+                    Whole numbers: 1, 25, 100, -5, 0
                 </div>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Examples of integers (whole numbers)</span>
-<span class="code-variable">age</span> = <span class="code-number">15</span>           <span class="code-comment"># A student's age</span>
-<span class="code-variable">score</span> = <span class="code-number">100</span>          <span class="code-comment"># A test score</span>
-<span class="code-variable">temperature</span> = <span class="code-number">-10</span>      <span class="code-comment"># Below zero temperature</span>
-<span class="code-variable">count</span> = <span class="code-number">0</span>            <span class="code-comment"># Starting from zero</span>
+                    <code><span class="code-comment"># Examples of integers 🧮</span>
+<span class="code-variable">age</span> = <span class="code-number">15</span>
+<span class="code-variable">score</span> = <span class="code-number">100</span>
+<span class="code-variable">temperature</span> = <span class="code-number">-10</span>
 
-<span class="code-function">print</span>(age)        <span class="code-comment"># Prints: 15</span>
-<span class="code-function">print</span>(score)      <span class="code-comment"># Prints: 100</span>
-<span class="code-function">print</span>(type(age))  <span class="code-comment"># Shows: &lt;class 'int'&gt;</span></code>
+<span class="code-function">print</span>(age)        <span class="code-comment"># 15</span>
+<span class="code-function">print</span>(<span class="code-function">type</span>(age))  <span class="code-comment"># &lt;class 'int'&gt;</span></code>
                 </div>
 
                 <div class="type-card">
-                    <strong>float</strong><br>
-                    Numbers with decimal points. Like: 3.14, 9.5, -2.75
+                    <strong>📊 float</strong><br>
+                    Numbers with decimals: 3.14, 9.5, -2.75
                 </div>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Examples of floats (decimal numbers)</span>
-<span class="code-variable">height</span> = <span class="code-number">5.8</span>          <span class="code-comment"># Person's height</span>
-<span class="code-variable">price</span> = <span class="code-number">19.99</span>        <span class="code-comment"># Item price</span>
-<span class="code-variable">pi</span> = <span class="code-number">3.14159</span>       <span class="code-comment"># Value of Pi</span>
-<span class="code-variable">gpa</span> = <span class="code-number">3.75</span>         <span class="code-comment"># Grade point average</span>
+                    <code><span class="code-comment"># Examples of floats 📈</span>
+<span class="code-variable">height</span> = <span class="code-number">5.8</span>
+<span class="code-variable">price</span> = <span class="code-number">19.99</span>
+<span class="code-variable">pi</span> = <span class="code-number">3.14159</span>
 
-<span class="code-function">print</span>(height)     <span class="code-comment"># Prints: 5.8</span>
-<span class="code-function">print</span>(price)     <span class="code-comment"># Prints: 19.99</span>
-<span class="code-function">print</span>(type(price)) <span class="code-comment"># Shows: &lt;class 'float'&gt;</span></code>
+<span class="code-function">print</span>(price)     <span class="code-comment"># 19.99</span>
+<span class="code-function">print</span>(<span class="code-function">type</span>(price)) <span class="code-comment"># &lt;class 'float'&gt;</span></code>
                 </div>
 
                 <div class="type-card">
-                    <strong>str (String)</strong><br>
-                    Text or characters - always wrapped in quotes
+                    <strong>📝 str (String)</strong><br>
+                    Text - always wrapped in quotes!
                 </div>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Examples of strings (text)</span>
-<span class="code-variable">name</span> = <span class="code-string">"Rahul"</span>              <span class="code-comment"># Double quotes</span>
-<span class="code-variable">message</span> = <span class="code-string">'Hello!'</span>           <span class="code-comment"># Single quotes work too</span>
-<span class="code-variable">empty</span> = <span class="code-string">""</span>                <span class="code-comment"># Empty string (no text)</span>
-<span class="code-variable">school</span> = <span class="code-string">"St. Mary's School"</span> <span class="code-comment"># Contains apostrophe</span>
+                    <code><span class="code-comment"># Examples of strings 📃</span>
+<span class="code-variable">name</span> = <span class="code-string">"Rahul"</span>
+<span class="code-variable">message</span> = <span class="code-string">'Hello!'</span>
 
-<span class="code-function">print</span>(name)       <span class="code-comment"># Prints: Rahul</span>
-<span class="code-function">print</span>(message)   <span class="code-comment"># Prints: Hello!</span>
-<span class="code-function">print</span>(type(name)) <span class="code-comment"># Shows: &lt;class 'str'&gt;</span></code>
+<span class="code-function">print</span>(name)       <span class="code-comment"># Rahul</span>
+<span class="code-function">print</span>(<span class="code-function">type</span>(name)) <span class="code-comment"># &lt;class 'str'&gt;</span></code>
                 </div>
 
                 <div class="type-card">
-                    <strong>bool (Boolean)</strong><br>
-                    Only two possible values: True or False
+                    <strong>✅ bool (Boolean)</strong><br>
+                    Only two values: True or False
                 </div>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Examples of booleans (True or False)</span>
-<span class="code-variable">is_student</span> = <span class="code-keyword">True</span>       <span class="code-comment"># User is a student</span>
-<span class="code-variable">has_license</span> = <span class="code-keyword">False</span>     <span class="code-comment"># No driving license</span>
-<span class="code-variable">is_adult</span> = <span class="code-number">18</span> >= <span class="code-number">18</span>       <span class="code-comment"># Comparison - becomes True!</span>
+                    <code><span class="code-comment"># Examples of booleans ✓✗</span>
+<span class="code-variable">is_student</span> = <span class="code-keyword">True</span>
+<span class="code-variable">has_license</span> = <span class="code-keyword">False</span>
 
-<span class="code-function">print</span>(is_student)  <span class="code-comment"># Prints: True</span>
-<span class="code-function">print</span>(has_license) <span class="code-comment"># Prints: False</span>
-<span class="code-function">print</span>(is_adult)    <span class="code-comment"># Prints: True</span></code>
-                </div>
-                
-                <h2>Checking the Type - type() Function</h2>
-                <p>You can use the <code>type()</code> function to find out what type of data a variable contains:</p>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Let's check the type of different variables</span>
-<span class="code-variable">x</span> = <span class="code-number">10</span>
-<span class="code-variable">y</span> = <span class="code-string">"Hello"</span>
-<span class="code-variable">z</span> = <span class="code-number">3.14</span>
-<span class="code-variable">a</span> = <span class="code-keyword">True</span>
-
-<span class="code-function">print</span>(<span class="code-function">type</span>(x))   <span class="code-comment"># Output: &lt;class 'int'&gt;</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(y))   <span class="code-comment"># Output: &lt;class 'str'&gt;</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(z))   <span class="code-comment"># Output: &lt;class 'float'&gt;</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(a))   <span class="code-comment"># Output: &lt;class 'bool'&gt;</span></code>
-                </div>
-
-                <h2>More Data Types</h2>
-                
-                <div class="type-card">
-                    <strong>list</strong><br>
-                    Ordered collection that can be changed. Like a shopping list!
-                </div>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Examples of lists</span>
-<span class="code-variable">fruits</span> = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>]
-<span class="code-variable">numbers</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
-<span class="code-variable">mixed</span> = [<span class="code-number">1</span>, <span class="code-string">"hello"</span>, <span class="code-number">3.14</span>, <span class="code-keyword">True</span>]
-
-<span class="code-function">print</span>(fruits)   <span class="code-comment"># ['apple', 'banana', 'cherry']</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(fruits)) <span class="code-comment"># &lt;class 'list'&gt;</span></code>
+<span class="code-function">print</span>(is_student)  <span class="code-comment"># True</span>
+<span class="code-function">print</span>(<span class="code-function">type</span>(is_student)) <span class="code-comment"># &lt;class 'bool'&gt;</span></code>
                 </div>
 
                 <div class="type-card">
-                    <strong>tuple</strong><br>
-                    Ordered collection that CANNOT be changed after creating
+                    <strong>📋 list</strong><br>
+                    Ordered collection that can change
                 </div>
                 
-                <div class="code-block">
-                    <code><span class="code-comment"># Examples of tuples - use parentheses ()</span>
-<span class="code-variable">coordinates</span> = (<span class="code-number">10</span>, <span class="code-number">20</span>)
-<span class="code-variable">days</span> = (<span class="code-string">"Mon"</span>, <span class="code-string">"Tue"</span>, <span class="code-string">"Wed"</span>)
-
-<span class="code-function">print</span>(coordinates)  <span class="code-comment"># (10, 20)</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(coordinates)) <span class="code-comment"># &lt;class 'tuple'&gt;</span></code>
-                </div>
-
                 <div class="type-card">
-                    <strong>dict (Dictionary)</strong><br>
-                    Stores key-value pairs. Like a real dictionary!
+                    <strong>📦 tuple</strong><br>
+                    Ordered collection that CANNOT change
                 </div>
                 
-                <div class="code-block">
-                    <code><span class="code-comment"># Examples of dictionaries - use curly braces {}</span>
-<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Bob"</span>, <span class="code-string">"age"</span>: <span class="code-number">30</span>}
-
-<span class="code-function">print</span>(person)            <span class="code-comment"># {'name': 'Bob', 'age': 30}</span>
-<span class="code-function">print</span>(person[<span class="code-string">"name"</span>])    <span class="code-comment"># Bob</span>
-<span class="code-function">print</span>(<span class="code-function">type</span>(person))      <span class="code-comment"># &lt;class 'dict'&gt;</span></code>
+                <div class="type-card">
+                    <strong>📚 dict (Dictionary)</strong><br>
+                    Key-value pairs
                 </div>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. Which of the above types can be used as a dictionary key and why?<br>
-                    <em>Answer: int, str, tuple, and bool can be dictionary keys. Lists and dicts cannot because they can change (are mutable).</em><br><br>
-                    2. What is the output of:<br>
-                    <code>nums = [1, 2, 3]<br>nums.append(4)<br>print(len(nums))</code><br>
-                    <em>Answer: 4 (because we added one more item to the list)</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. Which type can be a dictionary key?<br>
+                    <em>💡 Answer: int, str, tuple, bool can be keys. Not lists or dicts!</em><br><br>
+                    2. What is output of: <code>nums = [1,2,3]; nums.append(4); print(len(nums))</code><br>
+                    <em>💡 Answer: 4 (we added one more item!)</em>
                 </div>
             </section>
 
             <!-- Section 4: User Input -->
             <section id="input" class="section">
-                <h1>Getting User Input</h1>
+                <div class="chapter-badge">Chapter 4 ⌨️</div>
+                <h1>⌨️ Getting User Input</h1>
+                
+                <div class="emoji-row">⌨️ 💬 👋</div>
                 
                 <h2>What is Input?</h2>
-                <p><strong>Input</strong> means getting information from the user. The program pauses, waits for the user to type something, and then continues.</p>
+                <p><strong>Input</strong> means getting information from the user. The program pauses, waits for the user to type something!</p>
                 
                 <div class="concept-card">
-                    <strong>Think of it like this:</strong><br>
-                    When you go to an ATM and type your PIN, that's input. When you fill out a form online and click submit, that's input. In programming, input() lets users give data to your program.
+                    <strong>💭 Think of it like this:</strong><br>
+                    When you use an ATM and type your PIN, that's input. When you fill out a form online, that's input too!
                 </div>
                 
                 <h2>The input() Function</h2>
                 <p>The <code>input()</code> function reads what the user types and returns it as text (string).</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># The simplest input example</span>
+                    <code><span class="code-comment"># The simplest input example 👋</span>
 <span class="code-variable">name</span> = <span class="code-function">input</span>(<span class="code-string">"What is your name? "</span>)
 <span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + name + <span class="code-string">"!"</span>)</code>
                 </div>
                 
-                <p class="output-label"><strong>If user types "Rahul":</strong></p>
+                <p class="output-label"><strong>📤 If user types "Rahul":</strong></p>
                 <div class="output">What is your name? Rahul
 Hello, Rahul!</div>
                 
-                <div class="line-by-line">
-                    <strong>Line by Line Explanation:</strong><br><br>
-                    <strong>name = input("What is your name? ")</strong> - This line does TWO things:<br>
-                    1. Shows the message "What is your name? " to the user<br>
-                    2. Waits for the user to type something and press Enter<br>
-                    3. Stores whatever the user typed in the variable called "name"<br><br>
-                    <strong>print("Hello, " + name + "!")</strong> - This prints "Hello, " + whatever is stored in name + "!".
-                </div>
-                
                 <div class="warning-box">
-                    <strong>Important!</strong><br>
-                    The input() function ALWAYS returns a string (text). Even if the user types a number, it's stored as text. To use it as a number, you must convert it!
+                    <strong>⚠️ Important!</strong><br>
+                    input() ALWAYS returns a string! To use as a number, convert it!
                 </div>
                 
                 <h2>Converting Input to Numbers</h2>
-                <p>Since input() returns a string, you need to convert it when you want to do math:</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Example: Getting a number from user</span>
+                    <code><span class="code-comment"># Example: Getting a number 🔢</span>
 
 <span class="code-comment"># Step 1: Get input as string</span>
 <span class="code-variable">age_str</span> = <span class="code-function">input</span>(<span class="code-string">"Enter your age: "</span>)
-<span class="code-function">print</span>(<span class="code-string">"You entered: "</span> + age_str)
 
 <span class="code-comment"># Step 2: Convert string to integer</span>
 <span class="code-variable">age</span> = <span class="code-function">int</span>(age_str)
-<span class="code-function">print</span>(<span class="code-string">"Next year you will be "</span> + <span class="code-function">str</span>(age + 1))</code>
+<span class="code-function">print</span>(<span class="code-string">"Next year: "</span> + <span class="code-function">str</span>(age + 1))</code>
                 </div>
                 
-                <p class="output-label"><strong>If user enters "15":</strong></p>
+                <p class="output-label"><strong>📤 If user enters "15":</strong></p>
                 <div class="output">Enter your age: 15
-You entered: 15
-Next year you will be 16</div>
-                
-                <h3>Shortcut - Do it in one line!</h3>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># You can combine input and conversion in one line</span>
-<span class="code-variable">number</span> = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"Enter a number: "</span>))
-<span class="code-variable">result</span> = number * <span class="code-number">2</span>
-<span class="code-function">print</span>(<span class="code-string">"Double of your number is: "</span> + <span class="code-function">str</span>(result))</code>
-                </div>
-                
-                <p class="output-label"><strong>If user enters "7":</strong></p>
-                <div class="output">Enter a number: 7
-Double of your number is: 14</div>
-                
-                <h2>Working with Float Numbers</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Getting a decimal number from user</span>
-<span class="code-variable">price</span> = <span class="code-function">float</span>(<span class="code-function">input</span>(<span class="code-string">"Enter the price: "</span>))
-<span class="code-variable">tax</span> = price * <span class="code-number">0.1</span>
-<span class="code-function">print</span>(<span class="code-string">"10% tax is: $"</span> + <span class="code-function">str</span>(tax))</code>
-                </div>
-                
-                <p class="output-label"><strong>If user enters "99.99":</strong></p>
-                <div class="output">Enter the price: 99.99
-10% tax is: $9.999</div>
-                
-                <h2>Complete Example Program</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># A complete program that uses input</span>
-<span class="code-function">print</span>(<span class="code-string">"=== Welcome to Python! ==="</span>)
-
-<span class="code-comment"># Get user's information</span>
-<span class="code-variable">name</span> = <span class="code-function">input</span>(<span class="code-string">"What is your name? "</span>)
-<span class="code-variable">age</span> = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"How old are you? "</span>))
-<span class="code-variable">city</span> = <span class="code-function">input</span>(<span class="code-string">"Where do you live? "</span>)
-
-<span class="code-comment"># Display the information</span>
-<span class="code-function">print</span>(<span class="code-string">"\n--- Your Information ---"</span>)
-<span class="code-function">print</span>(<span class="code-string">"Name: "</span> + name)
-<span class="code-function">print</span>(<span class="code-string">"Age: "</span> + <span class="code-function">str</span>(age))
-<span class="code-function">print</span>(<span class="code-string">"City: "</span> + city)
-<span class="code-function">print</span>(<span class="code-string">"\nHello, "</span> + name + <span class="code-string">"! Nice to meet you!"</span>)</code>
-                </div>
-                
-                <p class="output-label"><strong>Sample Run:</strong></p>
-                <div class="output">=== Welcome to Python! ===
-What is your name? Priya
-How old are you? 16
-Where do you live? Mumbai
-
---- Your Information ---
-Name: Priya
-Age: 16
-City: Mumbai
-
-Hello, Priya! Nice to meet you!</div>
+Next year: 16</div>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What happens if the user types "twenty" and you call int() on it?<br>
-                    <em>Answer: The program will crash with a ValueError! "twenty" cannot be converted to a number.</em><br><br>
-                    2. Write a one-line statement that asks for a price and stores it as a float.<br>
-                    <em>Answer: price = float(input("Enter price: "))</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. What happens if user types "twenty" and you call int()?<br>
+                    <em>💡 Answer: Program crashes with ValueError! ❌</em><br><br>
+                    2. One-line to ask price and store as float?<br>
+                    <em>💡 Answer: price = float(input("Enter price: "))</em>
                 </div>
             </section>
 
             <!-- Section 5: Operators -->
             <section id="operators" class="section">
-                <h1>Operators in Python</h1>
+                <div class="chapter-badge">Chapter 5 ➕</div>
+                <h1>➕ Operators in Python</h1>
+                
+                <div class="emoji-row">➖ ✖️ ➗ 🧮</div>
                 
                 <h2>What are Operators?</h2>
-                <p><strong>Operators</strong> are symbols that tell Python to perform specific operations. Like math symbols (+, -, ×, ÷), programming operators do things with our data.</p>
+                <p><strong>Operators</strong> are symbols that tell Python to perform operations. Like math symbols!</p>
                 
                 <h2>Arithmetic Operators</h2>
-                <p>These are the math operators you already know!</p>
                 
                 <table class="syntax-table">
                     <tr>
-                        <th>Operator</th>
-                        <th>Name</th>
-                        <th>Example</th>
-                        <th>Result</th>
+                        <th>📐 Op</th>
+                        <th>📝 Name</th>
+                        <th>💻 Example</th>
+                        <th>📤 Result</th>
                     </tr>
                     <tr>
                         <td>+</td>
@@ -1036,49 +911,26 @@ Hello, Priya! Nice to meet you!</div>
                     </tr>
                     <tr>
                         <td>%</td>
-                        <td>Modulus (remainder)</td>
+                        <td>Modulus</td>
                         <td>17 % 5</td>
                         <td>2</td>
                     </tr>
                     <tr>
                         <td>**</td>
-                        <td>Exponent (power)</td>
+                        <td>Power</td>
                         <td>2 ** 3</td>
                         <td>8</td>
                     </tr>
-                    <tr>
-                        <td>//</td>
-                        <td>Floor Division</td>
-                        <td>17 // 5</td>
-                        <td>3</td>
-                    </tr>
                 </table>
                 
-                <h3>Examples in Code</h3>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Arithmetic operators in Python</span>
-<span class="code-variable">a</span> = <span class="code-number">10</span>
-<span class="code-variable">b</span> = <span class="code-number">3</span>
-
-<span class="code-function">print</span>(a + b)    <span class="code-comment"># Addition: 13</span>
-<span class="code-function">print</span>(a - b)    <span class="code-comment"># Subtraction: 7</span>
-<span class="code-function">print</span>(a * b)    <span class="code-comment"># Multiplication: 30</span>
-<span class="code-function">print</span>(a / b)    <span class="code-comment"># Division: 3.333...</span>
-<span class="code-function">print</span>(a % b)    <span class="code-comment"># Modulus (remainder): 1</span>
-<span class="code-function">print</span>(a ** b)   <span class="code-comment"># Exponent: 1000</span>
-<span class="code-function">print</span>(a // b)    <span class="code-comment"># Floor Division: 3</span></code>
-                </div>
-                
                 <h2>Comparison Operators</h2>
-                <p>These operators compare two values and return True or False.</p>
                 
                 <table class="syntax-table">
                     <tr>
-                        <th>Operator</th>
-                        <th>Meaning</th>
-                        <th>Example</th>
-                        <th>Result</th>
+                        <th>📐 Op</th>
+                        <th>📝 Meaning</th>
+                        <th>💻 Example</th>
+                        <th>📤 Result</th>
                     </tr>
                     <tr>
                         <td>==</td>
@@ -1098,888 +950,337 @@ Hello, Priya! Nice to meet you!</div>
                         <td>7 > 3</td>
                         <td>True</td>
                     </tr>
-                    <tr>
-                        <td><</td>
-                        <td>Less than</td>
-                        <td>2 < 8</td>
-                        <td>True</td>
-                    </tr>
-                    <tr>
-                        <td>>=</td>
-                        <td>Greater or equal</td>
-                        <td>5 >= 5</td>
-                        <td>True</td>
-                    </tr>
-                    <tr>
-                        <td><=</td>
-                        <td>Less or equal</td>
-                        <td>3 <= 3</td>
-                        <td>True</td>
-                    </tr>
                 </table>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Comparison operators</span>
-<span class="code-variable">x</span> = <span class="code-number">10</span>
-<span class="code-variable">y</span> = <span class="code-number">20</span>
-
-<span class="code-function">print</span>(x == y)   <span class="code-comment"># False - they are not equal</span>
-<span class="code-function">print</span>(x != y)   <span class="code-comment"># True - they are different</span>
-<span class="code-function">print</span>(x > y)    <span class="code-comment"># False - 10 is not greater than 20</span>
-<span class="code-function">print</span>(x < y)    <span class="code-comment"># True - 10 is less than 20</span>
-<span class="code-function">print</span>(x >= <span class="code-number">10</span>) <span class="code-comment"># True - 10 equals 10</span>
-<span class="code-function">print</span>(y <= <span class="code-number">15</span>) <span class="code-comment"># False - 20 is not less than or equal to 15</span></code>
-                </div>
                 
                 <div class="key-point">
-                    <strong>Important:</strong> Use == for comparison, not = (which is for assignment). A common mistake is writing if x = 5 instead of if x == 5.
+                    <strong>⚠️ Important:</strong> Use == for comparison, not = (which is for assignment)!
                 </div>
-                
-                <h2>Logical Operators</h2>
-                <p>Combine multiple conditions using and, or, not:</p>
-                
-                <table class="syntax-table">
-                    <tr>
-                        <th>Operator</th>
-                        <th>Description</th>
-                        <th>Example</th>
-                        <th>Result</th>
-                    </tr>
-                    <tr>
-                        <td>and</td>
-                        <td>Both must be True</td>
-                        <td>True and False</td>
-                        <td>False</td>
-                    </tr>
-                    <tr>
-                        <td>or</td>
-                        <td>At least one True</td>
-                        <td>True or False</td>
-                        <td>True</td>
-                    </tr>
-                    <tr>
-                        <td>not</td>
-                        <td>Inverts the value</td>
-                        <td>not True</td>
-                        <td>False</td>
-                    </tr>
-                </table>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Logical operators</span>
-<span class="code-variable">age</span> = <span class="code-number">20</span>
-<span class="code-variable">has_license</span> = <span class="code-keyword">True</span>
 
-<span class="code-comment"># and - both conditions must be true</span>
-<span class="code-function">print</span>(age >= <span class="code-number">18</span> <span class="code-keyword">and</span> has_license)  <span class="code-comment"># True</span>
-
-<span class="code-comment"># or - at least one must be true</span>
-<span class="code-variable">day</span> = <span class="code-string">"Saturday"</span>
-<span class="code-function">print</span>(day == <span class="code-string">"Saturday"</span> <span class="code-keyword">or</span> day == <span class="code-string">"Sunday"</span>)  <span class="code-comment"># True</span>
-
-<span class="code-comment"># not - inverts the result</span>
-<span class="code-variable">is_raining</span> = <span class="code-keyword">False</span>
-<span class="code-function">print</span>(<span class="code-keyword">not</span> is_raining)  <span class="code-comment"># True</span></code>
-                </div>
-                
-                <h2>String Operations</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># String concatenation (joining strings)</span>
-<span class="code-variable">first_name</span> = <span class="code-string">"Rahul"</span>
-<span class="code-variable">last_name</span> = <span class="code-string">"Sharma"</span>
-<span class="code-variable">full_name</span> = first_name + <span class="code-string">" "</span> + last_name
-<span class="code-function">print</span>(full_name)  <span class="code-comment"># Rahul Sharma</span>
-
-<span class="code-comment"># String repetition</span>
-<span class="code-function">print</span>(<span class="code-string">"Ha" </span>* <span class="code-number">3</span>)  <span class="code-comment"># HaHaHa</span>
-
-<span class="code-comment"># String methods</span>
-<span class="code-variable">text</span> = <span class="code-string">"hello world"</span>
-<span class="code-function">print</span>(text.<span class="code-function">upper</span>())        <span class="code-comment"># HELLO WORLD</span>
-<span class="code-function">print</span>(text.<span class="code-function">capitalize</span>())   <span class="code-comment"># Hello world</span>
-<span class="code-function">print</span>(text.<span class="code-function">replace</span>(<span class="code-string">"world"</span>, <span class="code-string">"Python"</span>))  <span class="code-comment"># hello Python</span></code>
-                </div>
-                
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What is the result of <code>10 + 5 * 2</code>?<br>
-                    <em>Answer: 20 (multiplication happens first: 5*2=10, then 10+10=20)</em><br><br>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. What is <code>10 + 5 * 2</code>?<br>
+                    <em>💡 Answer: 20 (multiplication first: 5*2=10, then 10+10=20)</em><br><br>
                     2. What does <code>17 % 5</code> return?<br>
-                    <em>Answer: 2 (the remainder when 17 is divided by 5)</em>
+                    <em>💡 Answer: 2 (remainder when 17 divided by 5)</em>
                 </div>
             </section>
 
             <!-- Section 6: If-Else -->
             <section id="conditions" class="section">
-                <h1>If-Else Conditions</h1>
+                <div class="chapter-badge">Chapter 6 🔀</div>
+                <h1>🔀 If-Else Conditions</h1>
+                
+                <div class="emoji-row">🔀 🤔 ✅</div>
                 
                 <h2>Making Decisions</h2>
-                <p>In real life, we make decisions all the time: "If it's raining, take an umbrella. Otherwise, wear sunglasses." Programs do the same thing!</p>
+                <p>In real life, we make decisions: "If it's raining, take umbrella. Otherwise, wear sunglasses." Programs do the same!</p>
                 
                 <div class="concept-card">
-                    <strong>Think of it like this:</strong><br>
-                    Conditional statements are like crossroads. The program checks a condition and then decides which path to take.
+                    <strong>💭 Think of it like this:</strong><br>
+                    Conditional statements are like crossroads. The program checks a condition and decides which path to take!
                 </div>
                 
                 <h2>The if Statement</h2>
-                <p>The simplest form - check if something is true and do something:</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Example: Check if a student passed</span>
+                    <code><span class="code-comment"># Check if student passed ✅</span>
 <span class="code-variable">score</span> = <span class="code-number">85</span>
 
 <span class="code-keyword">if</span> score >= <span class="code-number">50</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You passed!"</span>)</code>
+    <span class="code-function">print</span>(<span class="code-string">"You passed! 🎉"</span>)</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">You passed!</div>
+                <p class="output-label"><strong>📤 Output:</strong></p>
+                <div class="output">You passed! 🎉</div>
                 
-                <div class="line-by-line">
-                    <strong>Line by Line:</strong><br><br>
-                    <strong>score = 85</strong> - We create a variable called score and put 85 in it.<br><br>
-                    <strong>if score >= 50:</strong> - This checks if score is greater than or equal to 50. The colon (:) at the end is REQUIRED in Python.<br><br>
-                    <strong>print("You passed!")</strong> - This is indented (has spaces at the start). This line ONLY runs if the condition above is True.
-                </div>
-                
-                <div class="key-point">
-                    <strong>Remember:</strong> In Python, indentation is VERY important! The code inside an if statement must be indented (usually 4 spaces).
-                </div>
-                
-                <h2>The if-else Statement</h2>
-                <p>Use else to define what happens when the condition is false:</p>
+                <h2>if-else Statement</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Check if adult or minor</span>
+                    <code><span class="code-comment"># Check if adult or minor 👶👴</span>
 <span class="code-variable">age</span> = <span class="code-number">15</span>
 
 <span class="code-keyword">if</span> age >= <span class="code-number">18</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You are an adult!"</span>)
+    <span class="code-function">print</span>(<span class="code-string">"You are an adult! 👨"</span>)
 <span class="code-keyword">else</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You are a minor."</span>)</code>
+    <span class="code-function">print</span>(<span class="code-string">"You are a minor. 👶"</span>)</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">You are a minor.</div>
+                <p class="output-label"><strong>📤 Output:</strong></p>
+                <div class="output">You are a minor. 👶</div>
                 
-                <h2>The if-elif-else Statement</h2>
-                <p>Use elif (else if) to check multiple conditions:</p>
+                <h2>if-elif-else Statement</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Grade calculator</span>
+                    <code><span class="code-comment"># Grade calculator 📊</span>
 <span class="code-variable">score</span> = <span class="code-number">85</span>
 
 <span class="code-keyword">if</span> score >= <span class="code-number">90</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"A"</span>
+    <span class="code-variable">grade</span> = <span class="code-string">"A ⭐"</span>
 <span class="code-keyword">elif</span> score >= <span class="code-number">80</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"B"</span>
+    <span class="code-variable">grade</span> = <span class="code-string">"B 👍"</span>
 <span class="code-keyword">elif</span> score >= <span class="code-number">70</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"C"</span>
-<span class="code-keyword">elif</span> score >= <span class="code-number">60</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"D"</span>
+    <span class="code-variable">grade</span> = <span class="code-string">"C 📝"</span>
 <span class="code-keyword">else</span>:
-    <span class="code-variable">grade</span> = <span class="code-string">"F"</span>
+    <span class="code-variable">grade</span> = <span class="code-string">"D 📚"</span>
 
-<span class="code-function">print</span>(<span class="code-string">"Your grade is: "</span> + grade)</code>
+<span class="code-function">print</span>(<span class="code-string">"Your grade: "</span> + grade)</code>
                 </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Your grade is: B</div>
-                
-                <div class="line-by-line">
-                    <strong>Line by Line:</strong><br><br>
-                    <strong>if score >= 90:</strong> - Check if score is 90 or more. It's 85, so this is False.<br><br>
-                    <strong>elif score >= 80:</strong> - Check if score is 80 or more. It's 85, so this is True! We assign "B" to grade.<br><br>
-                    <strong>The rest is skipped!</strong> - Once a condition is True, Python skips all the other elif/else blocks.
-                </div>
-                
-                <h2>Complete Example with Input</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Voting eligibility checker</span>
-<span class="code-function">print</span>(<span class="code-string">"=== Voting Eligibility Checker ==="</span>)
-
-<span class="code-variable">age</span> = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"Enter your age: "</span>))
-
-<span class="code-keyword">if</span> age < <span class="code-number">0</span>:
-    <span class="code-function">print</span>(<span class="code-string">"Invalid age!"</span>)
-<span class="code-keyword">elif</span> age < <span class="code-number">18</span>:
-    <span class="code-variable">years_left</span> = <span class="code-number">18</span> - age
-    <span class="code-function">print</span>(<span class="code-string">"You are not eligible to vote."</span>)
-    <span class="code-function">print</span>(<span class="code-string">"You can vote in "</span> + <span class="code-function">str</span>(years_left) + <span class="code-string">" years."</span>)
-<span class="code-keyword">elif</span> age == <span class="code-number">18</span>:
-    <span class="code-function">print</span>(<span class="code-string">"Congratulations! You are just eligible!"</span>)
-<span class="code-keyword">else</span>:
-    <span class="code-function">print</span>(<span class="code-string">"You are eligible to vote!"</span>)
-    <span class="code-function">print</span>(<span class="code-string">"Remember to cast your vote!"</span>)</code>
-                </div>
-                
-                <p class="output-label"><strong>If user enters 16:</strong></p>
-                <div class="output">=== Voting Eligibility Checker ===
-Enter your age: 16
-You are not eligible to vote.
-You can vote in 2 years.</p>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What grade is printed when score is 85?<br>
-                    <em>Answer: B (because 85 >= 80 is True, but 85 >= 90 is False)</em><br><br>
-                    2. Rewrite this using a ternary expression (one line):<br>
-                    <code>if age >= 18:<br>&nbsp;&nbsp;&nbsp;&nbsp;status = "adult"<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;status = "minor"</code><br>
-                    <em>Answer: status = "adult" if age >= 18 else "minor"</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. What grade for score = 85?<br>
+                    <em>💡 Answer: B (because 85>=80 is True, but 85>=90 is False)</em>
                 </div>
             </section>
 
             <!-- Section 7: Loops -->
             <section id="loops" class="section">
-                <h1>Loops in Python</h1>
+                <div class="chapter-badge">Chapter 7 🔄</div>
+                <h1>🔄 Loops in Python</h1>
+                
+                <div class="emoji-row">🔄 ♾️ 🔁</div>
                 
                 <h2>Why Use Loops?</h2>
-                <p>Imagine you need to print "Hello" 100 times. Writing print("Hello") 100 times would be exhausting! Loops let you repeat code without rewriting it.</p>
+                <p>Need to print "Hello" 100 times? Writing it 100 times is exhausting! Loops let you repeat code without rewriting!</p>
                 
                 <div class="info-box">
-                    <strong>Two Main Types of Loops:</strong><br>
-                    1. <strong>for loop</strong> - When you know how many times to repeat<br>
-                    2. <strong>while loop</strong> - When you don't know how many times to repeat
+                    <strong>📚 Two Main Types:</strong><br>
+                    1. <strong>for loop</strong> - Know how many times to repeat<br>
+                    2. <strong>while loop</strong> - Don't know how many times
                 </div>
                 
                 <h2>The for Loop</h2>
-                <p>The for loop is used to repeat something a specific number of times or go through items one by one.</p>
-                
-                <h3>Using range()</h3>
-                <p>The range() function generates a sequence of numbers:</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Print numbers from 1 to 5</span>
+                    <code><span class="code-comment"># Print numbers 1 to 5 🔢</span>
 <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>):
     <span class="code-function">print</span>(i)</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
+                <p class="output-label"><strong>📤 Output:</strong></p>
                 <div class="output">1
 2
 3
 4
 5</div>
                 
-                <div class="line-by-line">
-                    <strong>Line by Line:</strong><br><br>
-                    <strong>for i in range(1, 6):</strong> - This means: "start from 1, go up to but NOT including 6". The variable i takes each value in that range.<br><br>
-                    <strong>print(i)</strong> - This prints the current value of i. This runs once for each number in the range.
-                </div>
-                
-                <h3>How range() Works</h3>
+                <h2>How range() Works</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Different ways to use range()</span>
-
-<span class="code-comment"># range(n) - starts from 0, goes to n-1</span>
+                    <code><span class="code-comment"># range(n) - 0 to n-1</span>
 <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">5</span>):
-    <span class="code-function">print</span>(<span class="code-string">"Count:"</span>, i)  
-<span class="code-comment"># Output: 0, 1, 2, 3, 4</span>
+    <span class="code-function">print</span>(i)  <span class="code-comment"># 0,1,2,3,4</span>
 
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-
-<span class="code-comment"># range(start, end) - from start to end-1</span>
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">2</span>, <span class="code-number">6</span>):
-    <span class="code-function">print</span>(i)  
-<span class="code-comment"># Output: 2, 3, 4, 5</span>
-
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-
-<span class="code-comment"># range(start, end, step) - with step value</span>
+<span class="code-comment"># range(start, end, step)</span>
 <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">0</span>, <span class="code-number">10</span>, <span class="code-number">2</span>):
-    <span class="code-function">print</span>(i)  
-<span class="code-comment"># Output: 0, 2, 4, 6, 8 (even numbers)</span>
-
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-
-<span class="code-comment"># range with negative step (counting down)</span>
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">5</span>, <span class="code-number">0</span>, <span class="code-number">-1</span>):
-    <span class="code-function">print</span>(i)  
-<span class="code-comment"># Output: 5, 4, 3, 2, 1</span></code>
+    <span class="code-function">print</span>(i)  <span class="code-comment"># 0,2,4,6,8 (even numbers!)</span></code>
                 </div>
                 
                 <h2>The while Loop</h2>
-                <p>The while loop continues as long as a condition is true. Use it when you don't know in advance how many times to repeat.</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Countdown from 5</span>
+                    <code><span class="code-comment"># Countdown from 5 🚀</span>
 <span class="code-variable">count</span> = <span class="code-number">5</span>
 
 <span class="code-keyword">while</span> count > <span class="code-number">0</span>:
     <span class="code-function">print</span>(count)
-    <span class="code-variable">count</span> = count - <span class="code-number">1</span>  <span class="code-comment"># Decrease count by 1</span>
+    <span class="code-variable">count</span> = count - <span class="code-number">1</span>
 
-<span class="code-function">print</span>(<span class="code-string">"Blast off!"</span>)</code>
+<span class="code-function">print</span>(<span class="code-string">"Blast off! 🚀"</span>)</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
+                <p class="output-label"><strong>📤 Output:</strong></p>
                 <div class="output">5
 4
 3
 2
 1
-Blast off!</div>
-                
-                <div class="line-by-line">
-                    <strong>Line by Line:</strong><br><br>
-                    <strong>count = 5</strong> - Start with count at 5.<br><br>
-                    <strong>while count > 0:</strong> - Keep looping as long as count is greater than 0.<br><br>
-                    <strong>print(count)</strong> - Print the current count.<br><br>
-                    <strong>count = count - 1</strong> - Subtract 1 from count. This is VERY IMPORTANT! Without this, the loop would run forever (infinite loop).
-                </div>
+Blast off! 🚀</div>
                 
                 <div class="warning-box">
-                    <strong>Warning!</strong><br>
-                    Be careful with while loops! Always make sure the condition will eventually become False. Otherwise, your program will run forever!
+                    <strong>⚠️ Warning!</strong><br>
+                    Always make sure while loop condition becomes False! Or it runs forever!
                 </div>
-                
-                <h2>Loop Control: break and continue</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># break - Exit the loop immediately</span>
-<span class="code-function">print</span>(<span class="code-string">"=== Using break ==="</span>)
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, <span class="code-number">10</span>):
-    <span class="code-keyword">if</span> i == <span class="code-number">5</span>:
-        <span class="code-keyword">break</span>  <span class="code-comment"># Exit the loop when i is 5</span>
-    <span class="code-function">print</span>(i)
-
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-
-<span class="code-comment"># continue - Skip to next iteration</span>
-<span class="code-function">print</span>(<span class="code-string">"=== Using continue ==="</span>)
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>):
-    <span class="code-keyword">if</span> i == <span class="code-number">3</span>:
-        <span class="code-keyword">continue</span>  <span class="code-comment"># Skip this iteration</span>
-    <span class="code-function">print</span>(i)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">=== Using break ===
-1
-2
-3
-4
----
-=== Using continue ===
-1
-2
-4
-5</div>
-                
-                <h2>Practical Example: Sum of Numbers</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Calculate sum of 1 to 10</span>
-<span class="code-variable">total</span> = <span class="code-number">0</span>
-
-<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, <span class="code-number">11</span>):
-    <span class="code-variable">total</span> = total + i
-    <span class="code-function">print</span>(<span class="code-string">"Adding"</span>, i, <span class="code-string">"- Total:"</span>, total)
-
-<span class="code-function">print</span>(<span class="code-string">"\nSum of 1 to 10:"</span>, total)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Adding 1 - Total: 1
-Adding 2 - Total: 3
-Adding 3 - Total: 6
-Adding 4 - Total: 10
-Adding 5 - Total: 15
-Adding 6 - Total: 21
-Adding 7 - Total: 28
-Adding 8 - Total: 36
-Adding 9 - Total: 45
-Adding 10 - Total: 55
-
-Sum of 1 to 10: 55</div>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. How many times does <code>for i in range(1, 6):</code> execute?<br>
-                    <em>Answer: 5 times (1, 2, 3, 4, 5)</em><br><br>
-                    2. What will happen if you omit <code>count += 1</code> in a while loop?<br>
-                    <em>Answer: Infinite loop! The condition will always be true and the program will run forever.</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. How many times does <code>for i in range(1,6):</code> run?<br>
+                    <em>💡 Answer: 5 times (1,2,3,4,5)</em>
                 </div>
             </section>
 
             <!-- Section 8: Lists -->
             <section id="lists" class="section">
-                <h1>Lists in Python</h1>
+                <div class="chapter-badge">Chapter 8 📋</div>
+                <h1>📋 Lists in Python</h1>
+                
+                <div class="emoji-row">📋 🗂️ 📝</div>
                 
                 <h2>What is a List?</h2>
-                <p>A <strong>list</strong> is a way to store multiple items in one variable. Think of it like a shopping list or a todo list!</p>
+                <p>A <strong>list</strong> stores multiple items in one variable. Like a shopping list!</p>
                 
                 <div class="concept-card">
-                    <strong>Think of it like this:</strong><br>
-                    A list is like a train with multiple cars. Each car (list item) has a number, and you can add or remove cars. The whole train is one variable.
+                    <strong>💭 Think of it like this:</strong><br>
+                    A list is like a train with cars. Each car has a number, you can add or remove cars!
                 </div>
                 
                 <h2>Creating a List</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Creating lists</span>
-<span class="code-variable">numbers</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]    <span class="code-comment"># List of numbers</span>
-<span class="code-variable">names</span> = [<span class="code-string">"Rahul"</span>, <span class="code-string">"Priya"</span>, <span class="code-string">"Amit"</span>]   <span class="code-comment"># List of strings</span>
-<span class="code-variable">mixed</span> = [<span class="code-number">1</span>, <span class="code-string">"hello"</span>, <span class="code-number">3.14</span>, <span class="code-keyword">True</span>]  <span class="code-comment"># Mixed types</span>
-<span class="code-variable">empty</span> = []                         <span class="code-comment"># Empty list</span>
+                    <code><span class="code-comment"># Creating lists 📋</span>
+<span class="code-variable">numbers</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
+<span class="code-variable">names</span> = [<span class="code-string">"Rahul"</span>, <span class="code-string">"Priya"</span>, <span class="code-string">"Amit"</span>]
 
-<span class="code-function">print</span>(numbers)
-<span class="code-function">print</span>(names)
-<span class="code-function">print</span>(mixed)</code>
+<span class="code-function">print</span>(numbers)  <span class="code-comment"># [1, 2, 3, 4, 5]</span>
+<span class="code-function">print</span>(names)    <span class="code-comment"># ['Rahul', 'Priya', 'Amit']</span></code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">[1, 2, 3, 4, 5]
-['Rahul', 'Priya', 'Amit']
-[1, 'hello', 3.14, True]</div>
-                
-                <h2>Accessing List Items</h2>
-                <p>Each item has a position called an <strong>index</strong>. In Python, we start counting from <strong>0</strong>!</p>
-                
-                <div class="key-point">
-                    <strong>Important:</strong> The first item is at index 0, not index 1!
-                </div>
+                <h2>Accessing Items</h2>
+                <p>Each item has an <strong>index</strong>. Python starts from <strong>0</strong>!</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Accessing list items</span>
-<span class="code-variable">fruits</span> = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>, <span class="code-string">"date"</span>, <span class="code-string">"elderberry"</span>]
+                    <code><span class="code-comment"># Accessing list items 🔍</span>
+<span class="code-variable">fruits</span> = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>]
 
-<span class="code-function">print</span>(fruits[<span class="code-number">0</span>])   <span class="code-comment"># First item (index 0) - apple</span>
-<span class="code-function">print</span>(fruits[<span class="code-number">1</span>])   <span class="code-comment"># Second item (index 1) - banana</span>
-<span class="code-function">print</span>(fruits[<span class="code-number">2</span>])   <span class="code-comment"># Third item (index 2) - cherry</span>
-
-<span class="code-comment"># Negative indexing - start from the end</span>
-<span class="code-function">print</span>(fruits[-<span class="code-number">1</span>])   <span class="code-comment"># Last item - elderberry</span>
-<span class="code-function">print</span>(fruits[-<span class="code-number">2</span>])   <span class="code-comment"># Second to last - date</span></code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">apple
-banana
-cherry
-elderberry
-date</div>
-                
-                <h2>Slicing Lists</h2>
-                <p>Get a portion of a list using slicing:</p>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Slicing lists</span>
-<span class="code-variable">numbers</span> = [<span class="code-number">0</span>, <span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>, <span class="code-number">6</span>, <span class="code-number">7</span>, <span class="code-number">8</span>, <span class="code-number">9</span>]
-
-<span class="code-function">print</span>(numbers[<span class="code-number">2</span>:<span class="code-number">6</span>])    <span class="code-comment"># Items from index 2 to 5: [2, 3, 4, 5]</span>
-<span class="code-function">print</span>(numbers[:<span class="code-number">5</span>])     <span class="code-comment"># First 5 items: [0, 1, 2, 3, 4]</span>
-<span class="code-function">print</span>(numbers[<span class="code-number">5</span>:])      <span class="code-comment"># From index 5 to end: [5, 6, 7, 8, 9]</span>
-<span class="code-function">print</span>(numbers[::<span class="code-number">2</span>])    <span class="code-comment"># Every other item: [0, 2, 4, 6, 8]</span>
-<span class="code-function">print</span>(numbers[::-<span class="code-number">1</span>])   <span class="code-comment"># Reverse: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]</span></code>
+<span class="code-function">print</span>(fruits[<span class="code-number">0</span>])   <span class="code-comment"># apple (first!)</span>
+<span class="code-function">print</span>(fruits[<span class="code-number">1</span>])   <span class="code-comment"># banana</span>
+<span class="code-function">print</span>(fruits[-<span class="code-number">1</span>])   <span class="code-comment"># cherry (last!)</span></code>
                 </div>
                 
                 <h2>Modifying Lists</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Modifying lists</span>
+                    <code><span class="code-comment"># Modifying lists ✏️</span>
 <span class="code-variable">colors</span> = [<span class="code-string">"red"</span>, <span class="code-string">"green"</span>, <span class="code-string">"blue"</span>]
-<span class="code-function">print</span>(<span class="code-string">"Original:"</span>, colors)
 
-<span class="code-comment"># Change an item</span>
-colors[<span class="code-number">0</span>] = <span class="code-string">"yellow"</span>
-<span class="code-function">print</span>(<span class="code-string">"After change:"</span>, colors)
+colors.<span class="code-function">append</span>(<span class="code-string">"purple"</span>)  <span class="code-comment"># Add to end</span>
+colors.<span class="code-function">insert</span>(<span class="code-number">1</span>, <span class="code-string">"orange"</span>)   <span class="code-comment"># Insert at index 1</span>
+colors.<span class="code-function">remove</span>(<span class="code-string">"green"</span>)      <span class="code-comment"># Remove by value</span>
+colors.<span class="code-function">pop</span>()                  <span class="code-comment"># Remove last item</span>
 
-<span class="code-comment"># Add items</span>
-colors.<span class="code-function">append</span>(<span class="code-string">"purple"</span>)       <span class="code-comment"># Add to end</span>
-<span class="code-function">print</span>(<span class="code-string">"After append:"</span>, colors)
-
-colors.<span class="code-function">insert</span>(<span class="code-number">1</span>, <span class="code-string">"orange"</span>)      <span class="code-comment"># Insert at index 1</span>
-<span class="code-function">print</span>(<span class="code-string">"After insert:"</span>, colors)
-
-<span class="code-comment"># Remove items</span>
-colors.<span class="code-function">remove</span>(<span class="code-string">"green"</span>)         <span class="code-comment"># Remove by value</span>
-<span class="code-function">print</span>(<span class="code-string">"After remove:"</span>, colors)
-
-<span class="code-variable">popped</span> = colors.<span class="code-function">pop</span>()        <span class="code-comment"># Remove and return last item</span>
-<span class="code-function">print</span>(<span class="code-string">"Popped:"</span>, popped)
-<span class="code-function">print</span>(<span class="code-string">"After pop:"</span>, colors)</code>
+<span class="code-function">print</span>(colors)</code>
                 </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Original: ['red', 'green', 'blue']
-After change: ['yellow', 'green', 'blue']
-After append: ['yellow', 'green', 'blue', 'purple']
-After insert: ['yellow', 'orange', 'green', 'blue', 'purple']
-After remove: ['yellow', 'orange', 'blue', 'purple']
-Popped: purple
-After pop: ['yellow', 'orange', 'blue']</div>
-                
-                <h2>List Functions</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Useful list functions</span>
-<span class="code-variable">numbers</span> = [<span class="code-number">5</span>, <span class="code-number">2</span>, <span class="code-number">8</span>, <span class="code-number">1</span>, <span class="code-number">9</span>]
-
-<span class="code-function">print</span>(<span class="code-function">len</span>(numbers))       <span class="code-comment"># Length: 5</span>
-<span class="code-function">print</span>(<span class="code-function">min</span>(numbers))       <span class="code-comment"># Minimum: 1</span>
-<span class="code-function">print</span>(<span class="code-function">max</span>(numbers))       <span class="code-comment"># Maximum: 9</span>
-<span class="code-function">print</span>(<span class="code-function">sum</span>(numbers))       <span class="code-comment"># Sum: 25</span>
-<span class="code-function">print</span>(<span class="code-number">5</span> <span class="code-keyword">in</span> numbers)    <span class="code-comment"># Is 5 in list? True</span>
-<span class="code-function">print</span>(<span class="code-number">10</span> <span class="code-keyword">in</span> numbers)   <span class="code-comment"># Is 10 in list? False</span>
-
-<span class="code-comment"># Sort the list</span>
-numbers.<span class="code-function">sort</span>()
-<span class="code-function">print</span>(numbers)          <span class="code-comment"># [1, 2, 5, 8, 9]</span></code>
-                </div>
-                
-                <h2>Looping Through Lists</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Loop through all items</span>
-<span class="code-variable">fruits</span> = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>]
-
-<span class="code-keyword">for</span> fruit <span class="code-keyword">in</span> fruits:
-    <span class="code-function">print</span>(<span class="code-string">"I like"</span>, fruit)
-
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-
-<span class="code-comment"># Loop with index</span>
-<span class="code-keyword">for</span> index, fruit <span class="code-keyword">in</span> <span class="code-function">enumerate</span>(fruits):
-    <span class="code-function">print</span>(<span class="code-string">"Index"</span>, index, <span class="code-string">":"</span>, fruit)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">I like apple
-I like banana
-I like cherry
----
-Index 0 : apple
-Index 1 : banana
-Index 2 : cherry</div>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What is the result of <code>fruits[1:2]</code> if fruits = ["apple", "banana", "cherry"]?<br>
-                    <em>Answer: ["banana"] (items from index 1 to 1, not including 2)</em><br><br>
-                    2. How do you remove the last element without knowing its value?<br>
-                    <em>Answer: Use mylist.pop() - this removes and returns the last item</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. fruits = ["a","b","c"]; fruits[1:2] = ?<br>
+                    <em>💡 Answer: ["b"]</em>
                 </div>
             </section>
 
             <!-- Section 9: Dictionaries -->
             <section id="dictionaries" class="section">
-                <h1>Dictionaries in Python</h1>
+                <div class="chapter-badge">Chapter 9 📚</div>
+                <h1>📚 Dictionaries in Python</h1>
+                
+                <div class="emoji-row">📚 🔑 🗝️</div>
                 
                 <h2>What is a Dictionary?</h2>
-                <p>A <strong>dictionary</strong> stores data in key-value pairs. It's like a real dictionary where you look up a word (key) to find its meaning (value).</p>
+                <p>A <strong>dictionary</strong> stores key-value pairs. Like a real dictionary!</p>
                 
                 <div class="concept-card">
-                    <strong>Think of it like this:</strong><br>
-                    A dictionary is like a phonebook. You look up a name (key) to find the phone number (value). Each name is unique, just like each key is unique in a dictionary.
+                    <strong>💭 Think of it like this:</strong><br>
+                    Like a phonebook - you look up a name (key) to find the phone number (value)!
                 </div>
                 
                 <h2>Creating a Dictionary</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Creating a dictionary</span>
+                    <code><span class="code-comment"># Creating a dictionary 📖</span>
 <span class="code-variable">person</span> = {
     <span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>,
     <span class="code-string">"age"</span>: <span class="code-number">15</span>,
-    <span class="code-string">"city"</span>: <span class="code-string">"Mumbai"</span>,
-    <span class="code-string">"grade"</span>: <span class="code-string">"10th"</span>
+    <span class="code-string">"city"</span>: <span class="code-string">"Mumbai"</span>
 }
 
-<span class="code-function">print</span>(person)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">{'name': 'Rahul', 'age': 15, 'city': 'Mumbai', 'grade': '10th'}</div>
-                
-                <h2>Accessing Values</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Accessing dictionary values</span>
-<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>, <span class="code-string">"age"</span>: <span class="code-number">15</span>}
-
-<span class="code-comment"># Method 1: Using brackets</span>
-<span class="code-function">print</span>(person[<span class="code-string">"name"</span>])    <span class="code-comment"># Rahul</span>
-<span class="code-function">print</span>(person[<span class="code-string">"age"</span>])     <span class="code-comment"># 15</span>
-
-<span class="code-comment"># Method 2: Using get() - safer!</span>
-<span class="code-function">print</span>(person.<span class="code-function">get</span>(<span class="code-string">"name"</span>))   <span class="code-comment"># Rahul</span>
-<span class="code-function">print</span>(person.<span class="code-function">get</span>(<span class="code-string">"phone"</span>, <span class="code-string">"Not found"</span>))  <span class="code-comment"># Not found</span></code>
-                </div>
-                
-                <div class="warning-box">
-                    <strong>Difference:</strong><br>
-                    • person["key"] - throws error if key doesn't exist<br>
-                    • person.get("key") - returns None (or default value) if key doesn't exist
+<span class="code-function">print</span>(person[<span class="code-string">"name"</span>])  <span class="code-comment"># Rahul</span>
+<span class="code-function">print</span>(person.<span class="code-function">get</span>(<span class="code-string">"age"</span>))    <span class="code-comment"># 15</span></code>
                 </div>
                 
                 <h2>Modifying Dictionaries</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Modifying dictionaries</span>
-<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>, <span class="code-string">"age"</span>: <span class="code-number">15</span>}
-<span class="code-function">print</span>(<span class="code-string">"Original:"</span>, person)
+                    <code><span class="code-comment"># Adding and changing values ✏️</span>
+<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>}
 
-<span class="code-comment"># Add new key-value</span>
-person[<span class="code-string">"email"</span>] = <span class="code-string">"rahul@email.com"</span>
-<span class="code-function">print</span>(<span class="code-string">"After adding:"</span>, person)
+person[<span class="code-string">"email"</span>] = <span class="code-string">"rahul@email.com"</span>  <span class="code-comment"># Add new</span>
+person[<span class="code-string">"age"</span>] = <span class="code-number">16</span>                    <span class="code-comment"># Change</span>
 
-<span class="code-comment"># Change existing value</span>
-person[<span class="code-string">"age"</span>] = <span class="code-number">16</span>
-<span class="code-function">print</span>(<span class="code-string">"After change:"</span>, person)
-
-<span class="code-comment"># Remove a key-value</span>
-<span class="code-variable">removed</span> = person.<span class="code-function">pop</span>(<span class="code-string">"age"</span>)
-<span class="code-function">print</span>(<span class="code-string">"Removed:"</span>, removed)
-<span class="code-function">print</span>(<span class="code-string">"After removal:"</span>, person)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Original: {'name': 'Rahul', 'age': 15}
-After adding: {'name': 'Rahul', 'age': 15, 'email': 'rahul@email.com'}
-After change: {'name': 'Rahul', 'age': 16}
-Removed: 16
-After removal: {'name': 'Rahul', 'email': 'rahul@email.com'}</div>
-                
-                <h2>Dictionary Methods</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Useful dictionary methods</span>
-<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>, <span class="code-string">"age"</span>: <span class="code-number">15</span>, <span class="code-string">"city"</span>: <span class="code-string">"Mumbai"</span>}
-
-<span class="code-comment"># Get all keys</span>
-<span class="code-function">print</span>(person.<span class="code-function">keys</span>())    <span class="code-comment"># dict_keys(['name', 'age', 'city'])</span>
-
-<span class="code-comment"># Get all values</span>
-<span class="code-function">print</span>(person.<span class="code-function">values</span>())  <span class="code-comment"># dict_values(['Rahul', 15, 'Mumbai'])</span>
-
-<span class="code-comment"># Get all key-value pairs</span>
-<span class="code-function">print</span>(person.<span class="code-function">items</span>())   <span class="code-comment"># dict_items([('name', 'Rahul'), ...])</span></code>
-                </div>
-                
-                <h2>Looping Through Dictionaries</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Loop through dictionary</span>
-<span class="code-variable">person</span> = {<span class="code-string">"name"</span>: <span class="code-string">"Rahul"</span>, <span class="code-string">"age"</span>: <span class="code-number">15</span>, <span class="code-string">"city"</span>: <span class="code-string">"Mumbai"</span>}
-
-<span class="code-comment"># Loop through keys</span>
-<span class="code-keyword">for</span> key <span class="code-keyword">in</span> person:
-    <span class="code-function">print</span>(key, <span class="code-string">":"</span>, person[key])
-
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-
-<span class="code-comment"># Loop through key-value pairs</span>
-<span class="code-keyword">for</span> key, value <span class="code-keyword">in</span> person.<span class="code-function">items</span>():
-    <span class="code-function">print</span>(key, <span class="code-string">"="</span>, value)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">name : Rahul
-age : 15
-city : Mumbai
----
-name = Rahul
-age = 15
-city = Mumbai</div>
-
-                <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What does <code>person.get("phone", "N/A")</code> return if "phone" doesn't exist?<br>
-                    <em>Answer: "N/A" (the default value we provided)</em><br><br>
-                    2. How do you iterate over keys and values simultaneously?<br>
-                    <em>Answer: Use for key, value in dict.items():</em>
+<span class="code-function">print</span>(person)</code>
                 </div>
             </section>
 
             <!-- Section 10: Functions -->
             <section id="functions" class="section">
-                <h1>Functions in Python</h1>
+                <div class="chapter-badge">Chapter 10 ⚙️</div>
+                <h1>⚙️ Functions in Python</h1>
+                
+                <div class="emoji-row">⚙️ 🔧 🛠️</div>
                 
                 <h2>What is a Function?</h2>
-                <p>A <strong>function</strong> is a reusable block of code. You define it once and call it whenever you need it.</p>
+                <p>A <strong>function</strong> is reusable code. Define once, use many times!</p>
                 
                 <div class="concept-card">
-                    <strong>Think of it like this:</strong><br>
-                    A function is like a recipe. You write the instructions once, and whenever you need that dish, you just follow the recipe instead of writing all the steps again!
-                </div>
-                
-                <div class="info-box">
-                    <strong>Benefits of Functions:</strong><br>
-                    1. Reusability - Write once, use many times<br>
-                    2. Organization - Makes code cleaner<br>
-                    3. Easy to maintain - Changes in one place
+                    <strong>💭 Think of it like this:</strong><br>
+                    A function is like a recipe - write instructions once, follow anytime!
                 </div>
                 
                 <h2>Creating a Function</h2>
-                <p>Use the <code>def</code> keyword to define a function:</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Define the function</span>
+                    <code><span class="code-comment"># Define a function 🛠️</span>
 <span class="code-keyword">def</span> <span class="code-function">greet</span>():
-    <span class="code-function">print</span>(<span class="code-string">"Hello!"</span>)
-    <span class="code-function">print</span>(<span class="code-string">"Welcome to Python!"</span>)
+    <span class="code-function">print</span>(<span class="code-string">"Hello! 👋"</span>)
+    <span class="code-function">print</span>(<span class="code-string">"Welcome to Python! 🐍"</span>)
 
-<span class="code-comment"># Call the function (use it)</span>
+<span class="code-comment"># Call the function</span>
 <span class="code-function">greet</span>()
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
-<span class="code-function">greet</span>()
-<span class="code-function">print</span>(<span class="code-string">"---"</span>)
 <span class="code-function">greet</span>()</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Hello!
-Welcome to Python!
----
-Hello!
-Welcome to Python!
----
-Hello!
-Welcome to Python!</div>
+                <p class="output-label"><strong>📤 Output:</strong></p>
+                <div class="output">Hello! 👋
+Welcome to Python! 🐍
+Hello! 👋
+Welcome to Python! 🐍</div>
                 
-                <div class="line-by-line">
-                    <strong>Line by Line:</strong><br><br>
-                    <strong>def greet():</strong> - This creates (defines) a new function called "greet". The colon (:) is required. Nothing runs yet - we're just defining it.<br><br>
-                    <strong>print("Hello!")</strong> - This is indented (4 spaces) inside the function. This code will run every time we call the function.<br><br>
-                    <strong>greet()</strong> - This is calling (using) the function. Now the code inside actually runs!
-                </div>
-                
-                <h2>Functions with Parameters</h2>
-                <p>Parameters allow you to pass information to a function:</p>
+                <h2>Function with Parameters</h2>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Function with a parameter</span>
+                    <code><span class="code-comment"># Function with parameters 📝</span>
 <span class="code-keyword">def</span> <span class="code-function">greet</span>(name):
-    <span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + name + <span class="code-string">"!"</span>)
-    <span class="code-function">print</span>(<span class="code-string">"Welcome to Python!"</span>)
+    <span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + name + <span class="code-string">"! 🎉"</span>)
 
-<span class="code-comment"># Call with different values</span>
 <span class="code-function">greet</span>(<span class="code-string">"Rahul"</span>)
-<span class="code-function">greet</span>(<span class="code-string">"Priya"</span>)
-<span class="code-function">greet</span>(<span class="code-string">"Amit"</span>)</code>
+<span class="code-function">greet</span>(<span class="code-string">"Priya"</span>)</code>
                 </div>
                 
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Hello, Rahul!
-Welcome to Python!
-Hello, Priya!
-Welcome to Python!
-Hello, Amit!
-Welcome to Python!</div>
-                
-                <h2>Multiple Parameters</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Function with multiple parameters</span>
-<span class="code-keyword">def</span> <span class="code-function">full_greeting</span>(first_name, last_name):
-    <span class="code-variable">full_name</span> = first_name + <span class="code-string">" "</span> + last_name
-    <span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + full_name + <span class="code-string">"!"</span>)
-    <span class="code-function">print</span>(<span class="code-string">"Your name has "</span> + <span class="code-function">str</span>(<span class="code-function">len</span>(full_name)) + <span class="code-string">" characters."</span>)
-
-<span class="code-function">full_greeting</span>(<span class="code-string">"Rahul"</span>, <span class="code-string">"Sharma"</span>)
-<span class="code-function">full_greeting</span>(<span class="code-string">"Priya"</span>, <span class="code-string">"Patel"</span>)</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Hello, Rahul Sharma!
-Your name has 12 characters.
-Hello, Priya Patel!
-Your name has 11 characters.</div>
+                <p class="output-label"><strong>📤 Output:</strong></p>
+                <div class="output">Hello, Rahul! 🎉
+Hello, Priya! 🎉</div>
                 
                 <h2>Return Values</h2>
-                <p>Use <code>return</code> to send a value back from the function:</p>
                 
                 <div class="code-block">
-                    <code><span class="code-comment"># Function that returns a value</span>
-<span class="code-keyword">def</span> <span class="code-function">add_numbers</span>(a, b):
-    <span class="code-variable">result</span> = a + b
-    <span class="code-keyword">return</span> result
-
-<span class="code-comment"># Store the returned value</span>
-<span class="code-variable">sum1</span> = <span class="code-function">add_numbers</span>(<span class="code-number">5</span>, <span class="code-number">3</span>)
-<span class="code-variable">sum2</span> = <span class="code-function">add_numbers</span>(<span class="code-number">10</span>, <span class="code-number">20</span>)
-
-<span class="code-function">print</span>(<span class="code-string">"5 + 3 ="</span>, sum1)
-<span class="code-function">print</span>(<span class="code-string">"10 + 20 ="</span>, sum2)
-
-<span class="code-comment"># Can also use directly in expressions</span>
-<span class="code-function">print</span>(<span class="code-string">"Direct:"</span>, <span class="code-function">add_numbers</span>(<span class="code-number">7</span>, <span class="code-number">8</span>))</code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">5 + 3 = 8
-10 + 20 = 30
-Direct: 15</div>
-                
-                <h2>Default Parameters</h2>
-                <p>Set default values for parameters:</p>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Function with default parameter</span>
-<span class="code-keyword">def</span> <span class="code-function">greet</span>(name=<span class="code-string">"Friend"</span>):
-    <span class="code-function">print</span>(<span class="code-string">"Hello, "</span> + name + <span class="code-string">"!"</span>)
-
-<span class="code-function">greet</span>()              <span class="code-comment"># Uses default: Friend</span>
-<span class="code-function">greet</span>(<span class="code-string">"Rahul"</span>)       <span class="code-comment"># Uses provided: Rahul</span>
-<span class="code-function">greet</span>(<span class="code-string">"Priya"</span>)       <span class="code-comment"># Uses provided: Priya</span></code>
-                </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Hello, Friend!
-Hello, Rahul!
-Hello, Priya!</div>
-                
-                <h2>Practical Example: Calculator</h2>
-                
-                <div class="code-block">
-                    <code><span class="code-comment"># Simple calculator functions</span>
+                    <code><span class="code-comment"># Function with return value 📤</span>
 <span class="code-keyword">def</span> <span class="code-function">add</span>(a, b):
     <span class="code-keyword">return</span> a + b
 
-<span class="code-keyword">def</span> <span class="code-function">subtract</span>(a, b):
-    <span class="code-keyword">return</span> a - b
-
-<span class="code-keyword">def</span> <span class="code-function">multiply</span>(a, b):
-    <span class="code-keyword">return</span> a * b
-
-<span class="code-keyword">def</span> <span class="code-function">divide</span>(a, b):
-    <span class="code-keyword">if</span> b != <span class="code-number">0</span>:
-        <span class="code-keyword">return</span> a / b
-    <span class="code-keyword">else</span>:
-        <span class="code-keyword">return</span> <span class="code-string">"Cannot divide by zero!"</span>
-
-<span class="code-function">print</span>(<span class="code-string">"Calculator:"</span>)
-<span class="code-function">print</span>(<span class="code-string">"10 + 5 ="</span>, <span class="code-function">add</span>(<span class="code-number">10</span>, <span class="code-number">5</span>))
-<span class="code-function">print</span>(<span class="code-string">"10 - 5 ="</span>, <span class="code-function">subtract</span>(<span class="code-number">10</span>, <span class="code-number">5</span>))
-<span class="code-function">print</span>(<span class="code-string">"10 * 5 ="</span>, <span class="code-function">multiply</span>(<span class="code-number">10</span>, <span class="code-number">5</span>))
-<span class="code-function">print</span>(<span class="code-string">"10 / 5 ="</span>, <span class="code-function">divide</span>(<span class="code-number">10</span>, <span class="code-number">5</span>))
-<span class="code-function">print</span>(<span class="code-string">"10 / 0 ="</span>, <span class="code-function">divide</span>(<span class="code-number">10</span>, <span class="code-number">0</span>))</code>
+<span class="code-variable">result</span> = <span class="code-function">add</span>(<span class="code-number">5</span>, <span class="code-number">3</span>)
+<span class="code-function">print</span>(result)  <span class="code-comment"># 8</span></code>
                 </div>
-                
-                <p class="output-label"><strong>Output:</strong></p>
-                <div class="output">Calculator:
-10 + 5 = 15
-10 + 5 = 5
-10 * 5 = 50
-10 / 5 = 2.0
-10 / 0 = Cannot divide by zero!</div>
 
                 <div class="check-understanding">
-                    <strong>✎ Check Your Understanding:</strong><br><br>
-                    1. What does <code>greet()</code> return if defined as <code>def greet(name="World"):</code>?<br>
-                    <em>Answer: It prints "Hello, World!" (uses the default value)</em><br><br>
-                    2. How would you call greet to produce "Hello, Alice!"?<br>
-                    <em>Answer: greet("Alice")</em>
+                    <strong>✏️ Check Your Understanding:</strong><br><br>
+                    1. What does greet() return if defined as greet(name="World")?<br>
+                    <em>💡 Answer: Prints "Hello, World! 🎉" (uses default value)</em>
                 </div>
             </section>
         </main>
     </div>
 
     <footer class="footer">
-        Made by RK
+        💜 Made by RK | Happy Learning! 🐍⭐
     </footer>
 
     <script>
@@ -2015,12 +1316,12 @@ Hello, Priya!</div>
 
         function startLearning() {
             const btn = document.querySelector('.btn');
-            btn.classList.add('slide-up');
+            btn.style.transform = 'scale(1.1)';
             
             setTimeout(() => {
-                btn.classList.remove('slide-up');
+                btn.style.transform = 'scale(1)';
                 showSection('variables');
-            }, 300);
+            }, 200);
         }
 
         function toggleMobileMenu() {
