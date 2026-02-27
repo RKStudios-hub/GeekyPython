@@ -523,6 +523,16 @@
                 <li onclick="showSection('lists')">8. Lists</li>
                 <li onclick="showSection('dictionaries')">9. Dictionaries</li>
                 <li onclick="showSection('functions')">10. Functions</li>
+                <li onclick="showSection('sql-intro')" style="margin-top: 15px; border-top: 2px solid var(--light-blue); padding-top: 15px;"><strong>Unit 2: SQL</strong></li>
+                <li onclick="showSection('sql-intro')">11. SQL Intro</li>
+                <li onclick="showSection('sql-database')">12. Database & Tables</li>
+                <li onclick="showSection('sql-crud')">13. CRUD Operations</li>
+                <li onclick="showSection('sql-where')">14. WHERE & Operators</li>
+                <li onclick="showSection('sql-order')">15. ORDER & LIMIT</li>
+                <li onclick="showSection('sql-aggregate')">16. Aggregate Functions</li>
+                <li onclick="showSection('sql-join')">17. JOINs</li>
+                <li onclick="showSection('sql-keys')">18. Keys & Constraints</li>
+                <li onclick="showSection('sql-advanced')">19. Advanced Topics</li>
             </ul>
         </aside>
 
@@ -541,14 +551,22 @@
                     <p>Python is one of the most popular and beginner-friendly programming languages in the world. Let's start your journey!</p>
                     
                     <div class="info-box">
-                        <strong>What will you learn?</strong><br>
+                        <strong>Unit 1: Python</strong><br>
                         Variables and Data Types<br>
                         User Input and Output<br>
                         Operators and Expressions<br>
                         Decision Making (If-Else)<br>
                         Loops (For and While)<br>
                         Lists and Dictionaries<br>
-                        Functions
+                        Functions<br><br>
+                        <strong>Unit 2: SQL</strong><br>
+                        Databases and Tables<br>
+                        CRUD Operations<br>
+                        WHERE & Operators<br>
+                        ORDER BY & LIMIT<br>
+                        Aggregate Functions<br>
+                        JOINs<br>
+                        Keys & Constraints
                     </div>
                     
                     <div class="tip-box">
@@ -991,6 +1009,537 @@ print(result)</code>
                     <em>Answer: Prints "Hello, World!"</em>
                 </div>
             </section>
+
+            <!-- SQL Section 11: Intro -->
+            <section id="sql-intro" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 11</div>
+                <h1>What is SQL?</h1>
+                
+                <h2>What is SQL?</h2>
+                <p><strong>SQL (Structured Query Language)</strong> is a language used to manage data in databases. It's used to store, retrieve, update, and delete data.</p>
+                
+                <div class="concept-card">
+                    <strong>Think of it like this:</strong><br>
+                    If Python is like a calculator, SQL is like a超级智能文件柜 (super smart file cabinet) where you can store and find information quickly!
+                </div>
+                
+                <h2>Popular SQL Databases</h2>
+                
+                <div class="type-card">
+                    <strong>MySQL</strong> - Used by Facebook, YouTube, Twitter
+                </div>
+                <div class="type-card">
+                    <strong>PostgreSQL</strong> - Advanced open source database
+                </div>
+                <div class="type-card">
+                    <strong>SQLite</strong> - Lightweight, built into apps
+                </div>
+                <div class="type-card">
+                    <strong>Microsoft SQL Server</strong> - Enterprise databases
+                </div>
+                
+                <div class="info-box">
+                    <strong>All databases use SQL!</strong><br>
+                    They might have small differences, but the core SQL commands are the same everywhere.
+                </div>
+                
+                <h2>What can SQL do?</h2>
+                <ul>
+                    <li>CREATE - Create databases and tables</li>
+                    <li>INSERT - Add data</li>
+                    <li>SELECT - Read/retrieve data</li>
+                    <li>UPDATE - Modify data</li>
+                    <li>DELETE - Remove data</li>
+                </ul>
+                
+                <div class="fun-fact">
+                    <strong>Fun Fact:</strong> Almost every website and app uses SQL behind the scenes! Facebook, Instagram, Amazon, Netflix - all use SQL!
+                </div>
+            </section>
+
+            <!-- SQL Section 12: Database & Tables -->
+            <section id="sql-database" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 12</div>
+                <h1>Databases and Tables</h1>
+                
+                <h2>What is a Database?</h2>
+                <p>A <strong>database</strong> is an organized collection of data. Think of it like a digital filing cabinet.</p>
+                
+                <h2>What is a Table?</h2>
+                <p>A <strong>table</strong> is like a spreadsheet with rows and columns.</p>
+                
+                <div class="concept-card">
+                    <strong>Example - Students Table:</strong><br>
+                    <table class="syntax-table" style="margin-top:10px;">
+                        <tr><th>id</th><th>name</th><th>age</th></tr>
+                        <tr><td>1</td><td>Rupesh</td><td>20</td></tr>
+                        <tr><td>2</td><td>Aryan</td><td>22</td></tr>
+                        <tr><td>3</td><td>Karan</td><td>21</td></tr>
+                    </table>
+                </div>
+                
+                <h2>Create Database</h2>
+                
+                <div class="code-block">
+                    <code>-- Create a database
+CREATE DATABASE school;
+
+-- Use the database
+USE school;</code>
+                </div>
+                
+                <h2>Create Table</h2>
+                
+                <div class="code-block">
+                    <code>CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT
+);</code>
+                </div>
+                
+                <div class="line-by-line">
+                    <strong>Explanation:</strong><br>
+                    <strong>INT</strong> - Whole number<br>
+                    <strong>VARCHAR(100)</strong> - Text up to 100 characters<br>
+                    <strong>PRIMARY KEY</strong> - Unique identifier for each row
+                </div>
+                
+                <h2>Data Types</h2>
+                
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Description</th></tr>
+                    <tr><td>INT</td><td>Whole number</td></tr>
+                    <tr><td>VARCHAR(n)</td><td>Text (variable length)</td></tr>
+                    <tr><td>TEXT</td><td>Long text</td></tr>
+                    <tr><td>DATE</td><td>Date (YYYY-MM-DD)</td></tr>
+                    <tr><td>FLOAT</td><td>Decimal number</td></tr>
+                    <tr><td>BOOLEAN</td><td>True or False</td></tr>
+                </table>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> What uniquely identifies each row in a table?<br>
+                    <em>Answer: PRIMARY KEY</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 13: CRUD -->
+            <section id="sql-crud" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 13</div>
+                <h1>CRUD Operations</h1>
+                
+                <h2>What is CRUD?</h2>
+                <p>CRUD = Create, Read, Update, Delete - the 4 main operations!</p>
+                
+                <h2>INSERT - Add Data</h2>
+                
+                <div class="code-block">
+                    <code>-- Insert single row
+INSERT INTO students (id, name, age)
+VALUES (1, 'Rupesh', 20);
+
+-- Insert multiple rows
+INSERT INTO students VALUES
+(2, 'Aryan', 22),
+(3, 'Karan', 21);</code>
+                </div>
+                
+                <h2>SELECT - Read Data</h2>
+                
+                <div class="code-block">
+                    <code>-- Select all columns
+SELECT * FROM students;
+
+-- Select specific columns
+SELECT name, age FROM students;</code>
+                </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">| id | name   | age |
+|----|--------|-----|
+| 1  | Rupesh | 20  |
+| 2  | Aryan  | 22  |
+| 3  | Karan  | 21  |</div>
+                
+                <h2>UPDATE - Modify Data</h2>
+                
+                <div class="code-block">
+                    <code>-- Update a specific row
+UPDATE students
+SET age = 23
+WHERE id = 2;</code>
+                </div>
+                
+                <div class="warning-box">
+                    <strong>Warning!</strong> Always use WHERE with UPDATE, or you'll update ALL rows!
+                </div>
+                
+                <h2>DELETE - Remove Data</h2>
+                
+                <div class="code-block">
+                    <code>-- Delete specific row
+DELETE FROM students
+WHERE id = 3;
+
+-- Delete all rows
+DELETE FROM students;</code>
+                </div>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> What happens if you forget WHERE in UPDATE?<br>
+                    <em>Answer: ALL rows get updated!</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 14: WHERE & Operators -->
+            <section id="sql-where" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 14</div>
+                <h1>WHERE Clause & Operators</h2>
+                
+                <h2>The WHERE Clause</h2>
+                <p>WHERE filters which rows to affect.</p>
+                
+                <div class="code-block">
+                    <code>SELECT * FROM students
+WHERE age > 20;</code>
+                </div>
+                
+                <h2>Comparison Operators</h2>
+                
+                <table class="syntax-table">
+                    <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+                    <tr><td>=</td><td>Equal</td><td>age = 20</td></tr>
+                    <tr><td>></td><td>Greater</td><td>age > 20</td></tr>
+                    <tr><td><</td><td>Less</td><td>age < 20</td></tr>
+                    <tr><td>>=</td><td>Greater or equal</td><td>age >= 18</td></tr>
+                    <tr><td><=</td><td>Less or equal</td><td>age <= 18</td></tr>
+                    <tr><td><> or !=</td><td>Not equal</td><td>age <> 20</td></tr>
+                </table>
+                
+                <h2>LIKE - Pattern Matching</h2>
+                
+                <div class="code-block">
+                    <code>-- Names starting with R
+SELECT * FROM students
+WHERE name LIKE 'R%';
+
+-- Names containing 'sh'
+SELECT * FROM students
+WHERE name LIKE '%sh%';</code>
+                </div>
+                
+                <div class="info-box">
+                    <strong>%</strong> means any characters (wildcard)<br>
+                    <strong>_</strong> means one character
+                </div>
+                
+                <h2>IN - Multiple Values</h2>
+                
+                <div class="code-block">
+                    <code>SELECT * FROM students
+WHERE age IN (18, 20, 22);</code>
+                </div>
+                
+                <h2>BETWEEN - Range</h2>
+                
+                <div class="code-block">
+                    <code>SELECT * FROM students
+WHERE age BETWEEN 18 AND 25;</code>
+                </div>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> Find students with names starting with 'A'?<br>
+                    <em>Answer: WHERE name LIKE 'A%'</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 15: ORDER & LIMIT -->
+            <section id="sql-order" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 15</div>
+                <h1>ORDER BY and LIMIT</h1>
+                
+                <h2>ORDER BY - Sort Results</h2>
+                
+                <div class="code-block">
+                    <code>-- Ascending (small to large)
+SELECT * FROM students
+ORDER BY age ASC;
+
+-- Descending (large to small)
+SELECT * FROM students
+ORDER BY age DESC;</code>
+                </div>
+                
+                <h2>LIMIT - Limit Results</h2>
+                
+                <div class="code-block">
+                    <code>-- Get only first 2 rows
+SELECT * FROM students
+LIMIT 2;
+
+-- Skip first 2, get next 2
+SELECT * FROM students
+LIMIT 2 OFFSET 2;</code>
+                </div>
+                
+                <h2>Combined Example</h2>
+                
+                <div class="code-block">
+                    <code>SELECT * FROM students
+WHERE age > 18
+ORDER BY age DESC
+LIMIT 1;</code>
+                </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">Gets the oldest student over 18</div>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> Get top 3 youngest students?<br>
+                    <em>Answer: ORDER BY age ASC LIMIT 3</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 16: Aggregate Functions -->
+            <section id="sql-aggregate" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 16</div>
+                <h1>Aggregate Functions</h1>
+                
+                <h2>What are Aggregate Functions?</h2>
+                <p>Functions that perform calculations on groups of data.</p>
+                
+                <table class="syntax-table">
+                    <tr><th>Function</th><th>Purpose</th></tr>
+                    <tr><td>COUNT()</td><td>Count rows</td></tr>
+                    <tr><td>SUM()</td><td>Add up values</td></tr>
+                    <tr><td>AVG()</td><td>Calculate average</td></tr>
+                    <tr><td>MAX()</td><td>Find maximum</td></tr>
+                    <tr><td>MIN()</td><td>Find minimum</td></tr>
+                </table>
+                
+                <h2>Examples</h2>
+                
+                <div class="code-block">
+                    <code>-- Count all students
+SELECT COUNT(*) FROM students;
+
+-- Average age
+SELECT AVG(age) FROM students;
+
+-- Sum of ages
+SELECT SUM(age) FROM students;
+
+-- Oldest and youngest
+SELECT MAX(age), MIN(age) FROM students;</code>
+                </div>
+                
+                <h2>GROUP BY</h2>
+                <p>Group results by a column.</p>
+                
+                <div class="code-block">
+                    <code>SELECT age, COUNT(*)
+FROM students
+GROUP BY age;</code>
+                </div>
+                
+                <p class="output-label"><strong>Output:</strong></p>
+                <div class="output">| age | count |
+|-----|-------|
+| 20  | 2     |
+| 22  | 1     |</div>
+                
+                <h2>HAVING</h2>
+                <p>Filter groups (like WHERE but for groups).</p>
+                
+                <div class="code-block">
+                    <code>SELECT age, COUNT(*) as num
+FROM students
+GROUP BY age
+HAVING COUNT(*) > 1;</code>
+                </div>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> Average marks of students?<br>
+                    <em>Answer: SELECT AVG(marks) FROM students</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 17: JOINs -->
+            <section id="sql-join" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 17</div>
+                <h1>JOINs</h1>
+                
+                <h2>What is a JOIN?</h2>
+                <p>JOIN combines data from multiple tables.</p>
+                
+                <div class="concept-card">
+                    <strong>Example Tables:</strong><br>
+                    <strong>students:</strong> id, name<br>
+                    <strong>marks:</strong> student_id, score
+                </div>
+                
+                <h2>INNER JOIN</h2>
+                <p>Returns only matching rows from both tables.</p>
+                
+                <div class="code-block">
+                    <code>SELECT students.name, marks.score
+FROM students
+INNER JOIN marks
+ON students.id = marks.student_id;</code>
+                </div>
+                
+                <h2>LEFT JOIN</h2>
+                <p>Returns all rows from left table, matched rows from right.</p>
+                
+                <div class="code-block">
+                    <code>SELECT students.name, marks.score
+FROM students
+LEFT JOIN marks
+ON students.id = marks.student_id;</code>
+                </div>
+                
+                <h2>Types of JOINs</h2>
+                
+                <div class="type-card">
+                    <strong>INNER JOIN</strong> - Only matching rows
+                </div>
+                <div class="type-card">
+                    <strong>LEFT JOIN</strong> - All left + matching right
+                </div>
+                <div class="type-card">
+                    <strong>RIGHT JOIN</strong> - All right + matching left
+                </div>
+                <div class="type-card">
+                    <strong>FULL JOIN</strong> - All rows from both
+                </div>
+                
+                <div class="info-box">
+                    <strong>Tip:</strong> Most common is INNER JOIN and LEFT JOIN!
+                </div>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> Get all students with their marks (including no marks)?<br>
+                    <em>Answer: LEFT JOIN</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 18: Keys & Constraints -->
+            <section id="sql-keys" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 18</div>
+                <h1>Keys and Constraints</h1>
+                
+                <h2>PRIMARY KEY</h2>
+                <p>Uniquely identifies each row. Cannot be NULL.</p>
+                
+                <div class="code-block">
+                    <code>CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100)
+);</code>
+                </div>
+                
+                <h2>FOREIGN KEY</h2>
+                <p>Links one table to another.</p>
+                
+                <div class="code-block">
+                    <code>CREATE TABLE marks (
+    id INT PRIMARY KEY,
+    student_id INT,
+    score INT,
+    FOREIGN KEY (student_id) REFERENCES students(id)
+);</code>
+                </div>
+                
+                <h2>Other Constraints</h2>
+                
+                <table class="syntax-table">
+                    <tr><th>Constraint</th><th>Purpose</th></tr>
+                    <tr><td>NOT NULL</td><td>Cannot be empty</td></tr>
+                    <tr><td>UNIQUE</td><td>No duplicate values</td></tr>
+                    <tr><td>DEFAULT</td><td>Default value</td></tr>
+                    <tr><td>CHECK</td><td>Custom condition</td></tr>
+                </table>
+                
+                <div class="code-block">
+                    <code>CREATE TABLE users (
+    id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT CHECK (age >= 18),
+    city VARCHAR(50) DEFAULT 'Unknown'
+);</code>
+                </div>
+                
+                <h2>INDEX</h2>
+                <p>Improves search speed.</p>
+                
+                <div class="code-block">
+                    <code>-- Create index on name
+CREATE INDEX idx_name ON students(name);</code>
+                </div>
+                
+                <div class="check-understanding">
+                    <strong>Check:</strong> Which key links two tables?<br>
+                    <em>Answer: FOREIGN KEY</em>
+                </div>
+            </section>
+
+            <!-- SQL Section 19: Advanced -->
+            <section id="sql-advanced" class="section">
+                <div class="chapter-badge">Unit 2 - Chapter 19</div>
+                <h1>Advanced SQL Topics</h1>
+                
+                <h2>Subqueries</h2>
+                <p>Query inside another query.</p>
+                
+                <div class="code-block">
+                    <code>SELECT name
+FROM students
+WHERE age > (SELECT AVG(age) FROM students);</code>
+                </div>
+                
+                <h2>Transactions</h2>
+                <p>Group operations that all succeed or all fail.</p>
+                
+                <div class="code-block">
+                    <code>BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+COMMIT;  -- Save changes
+-- Or ROLLBACK; to undo</code>
+                </div>
+                
+                <h2>Views</h2>
+                <p>Virtual tables based on queries.</p>
+                
+                <div class="code-block">
+                    <code>CREATE VIEW adult_students AS
+SELECT * FROM students
+WHERE age >= 18;</code>
+                </div>
+                
+                <h2>SQL vs NoSQL</h2>
+                
+                <table class="syntax-table">
+                    <tr><th>SQL</th><th>NoSQL</th></tr>
+                    <tr><td>Structured tables</td><td>Flexible/JSON</td></tr>
+                    <tr><td>Fixed schema</td><td>Dynamic schema</td></tr>
+                    <tr><td>MySQL, PostgreSQL</td><td>MongoDB, Redis</td></tr>
+                </table>
+                
+                <h2>Real World Uses</h2>
+                <ul>
+                    <li>Banking systems</li>
+                    <li>E-commerce websites</li>
+                    <li>Social media</li>
+                    <li>Gaming leaderboards</li>
+                    <li>YouTube/Netflix backends</li>
+                </ul>
+                
+                <div class="fun-fact">
+                    <strong>Congratulations!</strong> You've learned SQL basics! Practice on LeetCode, HackerRank, or build a student management system!
+                </div>
+            </section>
         </main>
     </div>
 
@@ -1018,7 +1567,10 @@ print(result)</code>
             const sectionMap = {
                 'home': 0, 'variables': 1, 'datatypes': 2, 'input': 3,
                 'operators': 4, 'conditions': 5, 'loops': 6, 'lists': 7,
-                'dictionaries': 8, 'functions': 9
+                'dictionaries': 8, 'functions': 9,
+                'sql-intro': 10, 'sql-database': 11, 'sql-crud': 12,
+                'sql-where': 13, 'sql-order': 14, 'sql-aggregate': 15,
+                'sql-join': 16, 'sql-keys': 17, 'sql-advanced': 18
             };
             if (sectionMap[sectionId] !== undefined) {
                 sidebarItems[sectionMap[sectionId]].classList.add('active');
